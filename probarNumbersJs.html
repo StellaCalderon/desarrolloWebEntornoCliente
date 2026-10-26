@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // ==========================================
+        // EL OBJETO NUMBER EN JAVASCRIPT
+        // ==========================================
+
+        // ------------------------------------------
+        // 1. MÉTODOS Y PROPIEDADES MÁS UTILIZADOS
+        // ------------------------------------------
+
+        // --- MÉTODOS DE FORMATO (MÁS USADOS) ---
+
+        // toFixed(digitos): Formatea un número usando notación de punto fijo.
+        // Define la cantidad exacta de decimales después de la coma. Devuelve un STRING.
+        let precio = 123.4567;
+        console.log(precio.toFixed(2)); // "123.46" (Redondea al número de decimales indicado)
+        console.log(precio.toFixed(0)); // "123"
+
+        // --- PROPIEDADES MÁS UTILIZADAS Y RECONOCIDAS ---
+
+        // Number.NaN: Representa el valor especial "Not-a-Number" (No es un Número).
+        // Ocurre cuando una operación matemática falla o un parseo es inválido.
+        let valorInvalido = Number.NaN;
+        console.log(valorInvalido); // NaN
+        console.log(isNaN("Hola")); // true (útil para comprobar si algo no es número)
+
+
+        // ------------------------------------------
+        // 2. MÉTODOS Y PROPIEDADES DE USO MENOS FRECUENTE / ESPECIALIZADO
+        // ------------------------------------------
+
+        // --- MÉTODOS DE FORMATO AVANZADOS ---
+
+        // toPrecision(longitud): Formatea un número con la cantidad TOTAL de dígitos significativos
+        // (contando tanto la parte entera como la decimal). Devuelve un STRING.
+        let numeroPrecision = 123.4567;
+        console.log(numeroPrecision.toPrecision(4)); // "123.5" (4 dígitos totales)
+        console.log(numeroPrecision.toPrecision(2)); // "1.2e+2" (se adapta a notación científica si no caben)
+
+        // toExponential(digitos): Convierte un número a notación exponencial (científica).
+        // El parámetro opcional indica cuántos dígitos colocar después de la coma. Devuelve un STRING.
+        let granNumero = 123456;
+        console.log(granNumero.toExponential());  // "1.23456e+5"
+        console.log(granNumero.toExponential(2)); // "1.23e+5"
+
+        // --- PROPIEDADES DE LÍMITES Y LÍMITES DE INFINITO ---
+
+        // Number.MAX_VALUE: Devuelve el número positivo máximo representable en JavaScript (~1.79e+308).
+        console.log(Number.MAX_VALUE); // 1.7976931348623157e+308
+
+        // Number.MIN_VALUE: Devuelve el menor número positivo que se puede representar (el más cercano a 0, NO el más negativo).
+        console.log(Number.MIN_VALUE); // 5e-324
+
+        // Number.POSITIVE_INFINITY: Representa el infinito positivo (se obtiene al dividir entre 0 o superar MAX_VALUE).
+        console.log(Number.POSITIVE_INFINITY); // Infinity
+        console.log(1 / 0);                     // Infinity
+
+        // Number.NEGATIVE_INFINITY: Representa el infinito negativo.
+        console.log(Number.NEGATIVE_INFINITY); // -Infinity
+        console.log(-1 / 0);                    // -Infinity
+
+
+        // ==========================================
+        // RESUMEN DE DIFERENCIAS CLAVE
+        // ==========================================
+        /*
+         1. DIFERENCIA ENTRE toFixed() Y toPrecision():
+            - toFixed(N): Controla los dígitos DESPUÉS DEL PUNTO DECIMAL.
+              Ejemplo: (12.3456).toFixed(2) -> "12.35"
+         
+            - toPrecision(N): Controla el NÚMERO TOTAL DE DÍGITO SIGNIFICATIVOS (enteros + decimales).
+              Ejemplo: (12.3456).toPrecision(2) -> "12"
+        
+         2. DIFERENCIA ENTRE MIN_VALUE Y NEGATIVE_INFINITY:
+            - Number.MIN_VALUE: Es el número positivo más pequeño cercano a 0 (5e-324).
+            - Number.NEGATIVE_INFINITY: Es el infinito negativo (-Infinity), un valor menor que cualquier número.
+        */
+    </script>
+</body>
+
+</html>

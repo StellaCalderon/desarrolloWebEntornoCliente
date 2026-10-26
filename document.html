@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // Variable global para almacenar la referencia de la función del evento
+        let clickHandler;
+
+        function manipularEventos() {
+            // Método moderno para capturar eventos en lugar del obsoleto document.captureEvents
+            clickHandler = function () {
+                alert('Se ha hecho clic en el documento');
+            };
+            
+            document.addEventListener('click', clickHandler);
+
+            // Liberar/remover eventos después de 5 segundos
+            setTimeout(() => {
+                document.removeEventListener('click', clickHandler);
+                alert('Eventos liberados (listener removido)');
+            }, 5000);
+        }
+
+        function cerrarDocumento() {
+            // Cierra el flujo de escritura del documento
+            document.close();
+            alert("Documento cerrado.");
+        } 
+
+        function obtenerSeleccion() {
+            // Obtener el texto seleccionado de forma segura
+            const seleccion = window.getSelection().toString();
+            if (seleccion) {
+                alert('Texto seleccionado: ' + seleccion);
+            } else {
+                alert('No hay ningún texto seleccionado en la página.');
+            }
+        }
+
+        function manejarEvento(evento) {
+            // Manejar un evento específico
+            alert('Evento manejado: ' + evento.type);
+        }
+
+        function cargarInicio() {
+            // 'about:home' suele estar bloqueado por seguridad en navegadores modernos. Usamos una URL válida de ejemplo.
+            window.location.href = 'https://www.google.com';
+        }
+
+        function abrirDocumento() {
+            // ADVERTENCIA: document.open() y write() después de cargar la página reemplazan todo el contenido.
+            document.open();
+            document.write('<h1>Nuevo Documento</h1><button onclick="location.reload()">Regresar</button>');
+            document.close();
+        } 
+
+        function escribirEnDocumento() {
+            // Se abre un nuevo flujo para escribir sin romper el comportamiento del navegador
+            document.open();
+            document.write('<p>Escribiendo en el documento...</p>');
+            document.writeln('<p>Escribiendo con salto de línea.</p>');
+            document.write('<br><button onclick="location.reload()">Regresar</button>');
+            document.close();
+        }
+    </script>
+</head>
+
+<body onload="manipularEventos()">
+    <h1>Ejemplo de Métodos del Objeto Document</h1>
+    <button onclick="cerrarDocumento()">Cerrar Documento</button>
+    <button onclick="obtenerSeleccion()">Obtener Selección</button>
+    <button onclick="manejarEvento(event)">Manejar Evento</button>
+    <button onclick="cargarInicio()">Cargar Inicio</button>
+    <button onclick="abrirDocumento()">Abrir Documento</button>
+    <button onclick="escribirEnDocumento()">Escribir en Documento</button>
+</body>
+
+</html>

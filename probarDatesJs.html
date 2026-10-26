@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objeto Date en JavaScript</title>
+</head>
+
+<body>
+    <script>
+        // ============================================================================
+        // GUÍA PRÁCTICA DEL OBJETO Date EN JAVASCRIPT
+        // ============================================================================
+
+        // Instancia base para los ejemplos
+        const ahora = new Date();
+
+        // ============================================================================
+        // 1. MÉTODOS DE OBTENCIÓN DE DATOS (Getters) - LOS MÁS UTILIZADOS
+        // Nota importante: Devuelven valores en la zona horaria LOCAL del navegador/sistema.
+        // ============================================================================
+
+        // getFullYear(): Devuelve el año con 4 dígitos (ej. 2026).
+        console.log("Año:", ahora.getFullYear());
+
+        // getMonth(): Devuelve el mes del 0 (Enero) al 11 (Diciembre).
+        console.log("Mes (0-11):", ahora.getMonth());
+
+        // getDate(): Devuelve el día del mes (del 1 al 31).
+        console.log("Día del mes (1-31):", ahora.getDate());
+
+        // getDay(): Devuelve el día de la semana comenzando en 0 (Domingo) hasta 6 (Sábado).
+        console.log("Día de la semana (0-6):", ahora.getDay());
+
+        // getHours(): Devuelve la hora del día en formato de 24 horas (0 a 23).
+        console.log("Horas (0-23):", ahora.getHours());
+
+        // getMinutes(): Devuelve los minutos (0 a 59).
+        console.log("Minutos (0-59):", ahora.getMinutes());
+
+        // getSeconds(): Devuelve los segundos (0 a 59).
+        console.log("Segundos (0-59):", ahora.getSeconds());
+
+        // getMilliseconds(): Devuelve los milisegundos (0 a 999).
+        console.log("Milisegundos (0-999):", ahora.getMilliseconds());
+
+        // getTime(): Devuelve el número de milisegundos transcurridos desde el 1 de enero de 1970.
+        console.log("Timestamp (milisegundos desde 1970):", ahora.getTime());
+
+
+        // ============================================================================
+        // 2. MÉTODOS DE FORMATO A CADENA DE TEXTO (String Formatting) - MUY UTILIZADOS
+        // ============================================================================
+
+        // toLocaleDateString(): Formatea la fecha según el idioma/región local del usuario.
+        console.log("Fecha local legible:", ahora.toLocaleDateString());
+
+        // toLocaleTimeString(): Formatea únicamente la hora según la región local.
+        console.log("Hora local legible:", ahora.toLocaleTimeString());
+
+        // toLocaleString(): Combina fecha y hora según la convención local.
+        console.log("Fecha y hora local:", ahora.toLocaleString());
+
+        // toDateString(): Convierte la fecha en una cadena de texto corta en inglés.
+        console.log("Cadena de fecha en inglés:", ahora.toDateString());
+
+        // toTimeString(): Devuelve únicamente la parte de la hora y la zona horaria.
+        console.log("Cadena de tiempo completa:", ahora.toTimeString());
+
+        // toUTCString(): Convierte el objeto de fecha a una cadena formateada en formato UTC/GMT.
+        console.log("Cadena formato UTC:", ahora.toUTCString());
+
+
+        // ============================================================================
+        // 3. MÉTODOS ESTÁTICOS Y DE MODIFICACIÓN (Setters & Parse) - USO FRECUENTE
+        // ============================================================================
+
+        // Date.parse(): Analiza una representación en texto y devuelve los milisegundos desde 1970.
+        const msParsed = Date.parse("2026-12-25T00:00:00");
+        console.log("Milisegundos parseados de '2026-12-25':", msParsed);
+
+        // Modificación de la fecha existente usando métodos "set"
+        let fechaModificable = new Date();
+
+        fechaModificable.setFullYear(2030);
+        fechaModificable.setMonth(11); // Diciembre
+        fechaModificable.setDate(25);
+        fechaModificable.setHours(10);
+        fechaModificable.setMinutes(30);
+        fechaModificable.setSeconds(0);
+        fechaModificable.setMilliseconds(500);
+        fechaModificable.setTime(1700000000000);
+
+        console.log("Fecha modificada:", fechaModificable.toLocaleString());
+
+
+        // ============================================================================
+        // 4. MÉTODOS UTC Y ZONA HORARIA - USO OCASIONAL / AVANZADO
+        // ============================================================================
+
+        // getTimezoneOffset(): Devuelve la diferencia en minutos entre GMT y la hora local.
+        console.log("Diferencia horaria local respecto a GMT (minutos):", ahora.getTimezoneOffset());
+
+        // Getters UTC:
+        console.log("Año UTC:", ahora.getUTCFullYear());
+        console.log("Mes UTC (0-11):", ahora.getUTCMonth());
+        console.log("Día del mes UTC (1-31):", ahora.getUTCDate());
+        console.log("Día de la semana UTC (0-6):", ahora.getUTCDay());
+        console.log("Horas UTC (0-23):", ahora.getUTCHours());
+        console.log("Minutos UTC (0-59):", ahora.getUTCMinutes());
+        console.log("Segundos UTC (0-59):", ahora.getUTCSeconds());
+        console.log("Milisegundos UTC (0-999):", ahora.getUTCMiliseconds());
+
+        // Setters UTC:
+        let fechaUTC = new Date();
+        fechaUTC.setUTCFullYear(2028);
+        fechaUTC.setUTCMonth(5);
+        fechaUTC.setUTCDate(15);
+        fechaUTC.setUTCHours(18);
+        fechaUTC.setUTCMinutes(45);
+        fechaUTC.setUTCSeconds(30);
+        fechaUTC.setUTCMilliseconds(250);
+
+        console.log("Fecha configurada en UTC:", fechaUTC.toUTCString());
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var nombre = prompt("Ingresa tu nombre");
+        var apellido1 = prompt("Ingresa tu primer apellido");
+        var apellido2 = prompt("Ingresa tu segundo apellido");
+        var edad = prompt("Ingresa tu edad");
+        try {
+            if (nombre == "" || apellido1 == "" || apellido2 == "" || edad == "") {
+                throw "No puedes dejar campos vacíos AAAAAAAA";
+            }
+        } catch (error) {
+            alert("algo ha salido mal amigo mío :))))");
+            nombre = prompt("Ingresa tu nombre");
+            apellido1 = prompt("Ingresa tu primer apellido");
+            apellido2 = prompt("Ingresa tu segundo apellido");
+            edad = prompt("Ingresa tu edad");
+        }
+        try {
+            if (edad < 0) {
+                throw "La edad no puede ser negativa";
+            } else if (isNaN(edad)) {
+                throw "La edad debe ser un número tontito";
+            }
+        } catch (error) {
+            alert("algo ha salido mal amigo mío :))))");
+            edad = prompt("Ingresa tu edad");
+        }
+
+
+        var anioNacimiento = new Date().getFullYear() - edad;
+
+        document.write("<h1>Hola " + nombre + " " + apellido1 + " " + apellido2 + "</h1>");
+        document.write("<h2>Tienes " + edad + " años</h2>");
+        document.write("<h2>Y has nacido en el año " + anioNacimiento + "</h2>");
+
+        if (edad < 30) {
+            document.write("<h3>Eres menor de 30, felicidades</h3>");
+        } else {
+            document.write("<h3>Eres mayor de 30 felicidades también</h3>");
+        }
+
+        var fechaNacimiento = prompt("Ingresa tu cumpleaños (formato: dd/mm/aaaa)");
+        if (fechaNacimiento == "") {
+            alert("No puedes dejar campos vacíos AAAAAAAA");
+            fechaNacimiento = prompt("Ingresa tu cumpleaños (formato: dd/mm/aaaa)");
+        } else if (fechaNacimiento.length != 10) {
+            alert("El formato de fecha es incorrecto, debe ser dd/mm/aaaa");
+            fechaNacimiento = prompt("Ingresa tu cumpleaños (formato: dd/mm/aaaa)");
+        }
+        try {
+            var fecha = new Date(fechaNacimiento.split("/").reverse().join("-"));
+            if (isNaN(fecha.getTime())) {
+                throw "La fecha es inválida";
+            } else if (fechaNacimiento > new Date()) {
+                alert("No puedes haber nacido en el futuro, tontito!");
+            } else {
+                var edadCalculada = new Date() - fecha.get;
+                document.write("<h2>Tu cumpleaños es el " + fechaNacimiento + " y tienes " + edadCalculada + " años</h2>");
+            }
+        } catch (error) {
+            alert("algo ha salido mal amigo mío :))))");
+            fechaNacimiento = prompt("Ingresa tu cumpleaños (formato: dd/mm/aaaa)");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let propina;
+        let cuenta;
+        do {
+            cuenta = prompt("Hellow amigo mío, de cuánto es la cuenta?");
+            
+        isNaN(cuenta) || cuenta =="" ? alert("La cuenta debe ser un número tontito") :  propina = prompt("Y cuánto es la propina que quieres dar? (10%, 15%, 20%)");
+        } while (isNaN(cuenta) || cuenta == "");
+        
+
+       while (isNaN(propina) || propina == "") {
+            alert("La propina debe ser un número tontito");
+            propina = prompt("Y cuánto es la propina que quieres dar? (10%, 15%, 20%)");
+        }
+
+       
+        let propinaEnEuros = (cuenta * propina) / 100;
+        let total = parseFloat(cuenta) + parseFloat(propinaEnEuros);
+        alert("El total de la cuenta es: " + total +"€"+ "\n" + "La propina es: " + propinaEnEuros + "€");
+
+    </script>
+</body>
+
+</html>

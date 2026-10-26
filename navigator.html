@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 1. Detección de navegador
+        var sBrowser, sUsrAg = navigator.userAgent;
+        if (sUsrAg.indexOf("Chrome") > -1) {
+            sBrowser = "Google Chrome";
+        } else if (sUsrAg.indexOf("Safari") > -1) {
+            sBrowser = "Apple Safari";
+        } else if (sUsrAg.indexOf("Opera") > -1) {
+            sBrowser = "Opera";
+        } else if (sUsrAg.indexOf("Firefox") > -1) {
+            sBrowser = "Mozilla Firefox";
+        } else if (sUsrAg.indexOf("MSIE") > -1 || sUsrAg.indexOf("Trident/") > -1) {
+            sBrowser = "Microsoft Internet Explorer";
+        } else {
+            sBrowser = "Desconocido";
+        }
+        alert("Usted está utilizando: " + sBrowser + "\nSistema operativo: " + navigator.platform + "\nVersión del navegador: " + navigator.appVersion);
+
+        // 2. Información de pantalla
+        var screenWidth = screen.width;
+        var screenHeight = screen.height;
+        var availWidth = screen.availWidth;
+        var availHeight = screen.availHeight;
+        var colorDepth = screen.colorDepth;
+        var pixelDepth = screen.pixelDepth;
+
+        console.log("Ancho de la pantalla: " + screenWidth + " px");
+        console.log("Alto de la pantalla: " + screenHeight + " px");
+        console.log("Ancho disponible: " + availWidth + " px");
+        console.log("Alto disponible: " + availHeight + " px");
+        console.log("Profundidad de color: " + colorDepth + " bits");
+        console.log("Resolución de color: " + pixelDepth + " bits");
+
+
+        // 3. Funciones en el ámbito global (fuera de otras funciones)
+        function mostrarInformacion() {
+            console.log("URL actual: " + window.location.href);
+            console.log("Ancho interno: " + window.innerWidth);
+            console.log("Alto interno: " + window.innerHeight);
+
+            // Redirigir a otra página después de 5 segundos
+            setTimeout(() => {
+                window.location.href = 'https://www.example.com';
+            }, 5000);
+        }
+
+        function abrirVentana() {
+            // Abrir una nueva ventana
+            const nuevaVentana = window.open('', 'nuevaVentana', 'width=400,height=300');
+            if (nuevaVentana) {
+                nuevaVentana.document.write('<p>Esta es una nueva ventana.</p>');
+                // Mover y redimensionar la nueva ventana
+                nuevaVentana.moveTo(100, 100);
+                nuevaVentana.resizeTo(500, 400);
+
+                // Cerrar la nueva ventana después de 3 segundos
+                setTimeout(() => {
+                    nuevaVentana.close();
+                }, 3000);
+            }
+        }
+
+        function almacenarDatos() {
+            // Sintaxis corregida para localStorage
+            window.localStorage.setItem('nombre', 'Juan');
+            console.log("Nombre almacenado: " + window.localStorage.getItem('nombre'));
+
+            // Eliminar datos de localStorage (opcional)
+            window.localStorage.removeItem('nombre');
+
+            console.log("Historial:: " + window.history.length);
+
+        }
+
+       var falso = false;
+        window.history.pushState(falso, "page 2", "https://www.educa2.madrid.org/web/centro.ies.domenicoscarlat.aranjuez.es/");
+    </script>
+
+    <button onclick="mostrarInformacion()">Mostrar Información</button>
+    <button onclick="abrirVentana()">Abrir Ventana</button>
+    <button onclick="almacenarDatos()">Almacenar Datos</button>
+</body>
+
+</html>

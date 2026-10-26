@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Historial</title>
+    <script>
+        function navegarAtras() {
+            // Navegar una página hacia atrás en el historial
+            window.history.back();
+        }
+
+        function navegarAdelante() {
+            // Navegar una página hacia adelante en el historial
+            window.history.forward();
+        }
+
+        function irAPagina(posicion) {
+            // Navegar a una posición específica en el historial
+            window.history.go(posicion);
+        }
+
+        function agregarEntradaHistorial() {
+            // Agregar una nueva entrada al historial (Requiere entorno de servidor web local)
+            const estado = { pagina: 'nueva' };
+            const titulo = 'Nueva Página';
+            const url = 'nueva-pagina.html';
+            
+            window.history.pushState(estado, titulo, url);
+            alert('Nueva entrada agregada al historial');
+        }
+
+        function reemplazarEntradaHistorial() {
+            // Reemplazar la entrada actual del historial
+            const estado = { pagina: 'reemplazada' };
+            const titulo = 'Página Reemplazada';
+            const url = 'pagina-reemplazada.html';
+            
+            window.history.replaceState(estado, titulo, url);
+            alert('Entrada actual del historial reemplazada');
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Ejemplo de Uso del Objeto History</h1>
+    
+    <button onclick="navegarAtras()">Navegar Atrás</button>
+    <button onclick="navegarAdelante()">Navegar Adelante</button>
+    <button onclick="irAPagina(-2)">Ir 2 Páginas Atrás</button>
+    <button onclick="agregarEntradaHistorial()">Agregar Entrada al Historial</button>
+    <button onclick="reemplazarEntradaHistorial()">Reemplazar Entrada del Historial</button>
+</body>
+
+</html>
