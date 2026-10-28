@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú principal</title>
+    <script>
+        function mostrarNavegador() {
+            let nuevaVentana = window.open("", "_blank", "width=500,height=300");
+            if (nuevaVentana) {
+               nuevaVentana.document.write('<html><head><title>Info del Navegador</title></head>');
+                nuevaVentana.document.write('<body>');
+                nuevaVentana.document.write('<h3>Información del Navegador:</h3>');
+                nuevaVentana.document.write('<p>' + navigator.userAgent + '</p>');
+                nuevaVentana.document.write('</body></html>');
+                nuevaVentana.document.close();
+            } else {
+                alert("Por favor, permite las ventanas emergentes para este sitio.");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h3>Menú principal</h3>
+    <p>Botones:</p>
+
+   <!-- Usamos '_blank' para que se abra en una ventana nueva -->
+    <button onclick="window.open('contenido1.html', '_blank', 'width=400,height=300')">Contenido 1</button>
+    <button onclick="window.open('contenido2.html', '_blank', 'width=400,height=300')">Contenido 2</button>
+    <button onclick="window.open('contenido3.html', '_blank', 'width=400,height=300')">Contenido 3</button>
+    <button onclick="window.open('contenido4.html', '_blank', 'width=400,height=300')">Contenido 4</button>
+    <button onclick="window.open('contenido5.html', '_blank', 'width=400,height=300')">Contenido 5</button>
+    <button onclick="mostrarNavegador()">Info del Navegador</button>
+</body>
+</html>
