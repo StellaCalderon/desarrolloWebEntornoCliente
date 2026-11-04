@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>marcoTop</title>
+    <script>
+        function enviarDatos(){
+            let nombre= document.getElementById("nombre").value;
+            let fechaNacimiento =document.getElementById("fechaNacimiento").value;
+            let numero = document.getElementById("numero").value;
+
+            let resultadosDiv = parent.marcoBottom.document.getElementById("resultados");
+
+
+            let resultadoNombre = procesarNombre(nombre);
+            let resultadoFechaNacimiento = procesarFechaNacimiento(fechaNacimiento);
+            let resultadoNumero = procesarNumero(numero);
+
+            resultadosDiv.innerHTML = resultadoNombre;
+            resultadosDiv.innerHTML += resultadoFechaNacimiento;
+            resultadosDiv.innerHTML += resultadoNumero;
+        }
+
+        function procesarNombre(nombre){
+
+            let html="<h3>Nombre:</h3>";
+            
+            let longitudNombre = nombre.length;
+            html += "<p>Longitud del nombre: " + longitudNombre + "</p>";
+            let primeraLetra = nombre.charAt(0);
+            html += "<p>Primera letra del nombre: " + primeraLetra + "</p>";
+            let codigoASCII = nombre.charCodeAt(0);
+            html += "<p>Código ASCII de la primera letra: " + codigoASCII + "</p>";
+            let nombreMayusculas = nombre.toUpperCase();
+            html += "<p>Nombre en mayúsculas: " + nombreMayusculas + "</p>";
+            let nombreMinusculas = nombre.toLowerCase();
+            html += "<p>Nombre en minúsculas: " + nombreMinusculas + "</p>";
+            let tresPrimerasLetras = nombre.substring(0, 3);
+            html += "<p>Tres primeras letras del nombre: " + tresPrimerasLetras + "</p>";
+            let tresUltimasLetras = nombre.substring(nombre.length - 3);
+            html += "<p>Tres últimas letras del nombre: " + tresUltimasLetras + "</p>";
+            let posicionLetraA = nombre.indexOf("a");
+            html += "<p>Posición de la letra 'a' en el nombre: " + posicionLetraA + "</p>";
+            let ultimaPosicionLetraA = nombre.lastIndexOf("a");
+            html += "<p>Última posición de la letra 'a' en el nombre: " + ultimaPosicionLetraA + "</p>";
+            //con /a/g se sustituyen todas las apariciones de la letra "a" por "X"
+            let nombreReemplazado = nombre.replace(/a/g, "X");
+            html += "<p>Nombre con 'a' reemplazada por 'X': " + nombreReemplazado + "</p>";
+            let nombreRepetido = nombre.repeat(3);
+            html += "<p>Nombre repetido 3 veces: " + nombreRepetido + "</p>";
+            let nombreRecortado = nombre.trim();
+            html += "<p>Nombre recortado (sin espacios al inicio y al final): " + nombreRecortado + "</p>";
+            let nombreConatenado = nombre.concat(" ", "Apellido");
+            html += "<p>Nombre concatenado con 'Apellido': " + nombreConatenado + "</p>";
+            let nombreDividido = nombre.split(" ");
+            html += "<p>Nombre dividido en palabras: " + nombreDividido.join(", ") + "</p>";
+
+
+
+            let textoNegrita = nombre.bold();
+            html += "<p>Nombre en negrita: " + textoNegrita + "</p>";
+            let textoCursiva = nombre.italics();
+            html += "<p>Nombre en cursiva: " + textoCursiva + "</p>";
+            let textoColor = nombre.fontcolor("pink");
+            html += "<p>Nombre en color rosa: " + textoColor + "</p>";
+            let textoTachado = nombre.strike();
+            html += "<p>Nombre tachado: " + textoTachado + "</p>";
+            let textoGrande = nombre.big();
+            html += "<p>Nombre en tamaño grande: " + textoGrande + "</p>";
+            let textoPequeño= nombre.small();
+            html += "<p>Nombre en tamaño pequeño: " + textoPequeño + "</p>";
+            let textoSizeCambiada = nombre.fontsize(5);
+            html += "<p>Nombre con tamaño de fuente cambiado: " + textoSizeCambiada + "</p>";
+            let textoSubIndice = nombre.sub();
+            html += "<p>Nombre en subíndice: " + textoSubIndice + "</p>";
+            let textoSuperIndice = nombre.sup();   
+            html += "<p>Nombre en superíndice: " + textoSuperIndice + "</p>";
+            let textoFuenteEspaciada = nombre.fixed();
+            html += "<p>Nombre con fuente espaciada: " + textoFuenteEspaciada + "</p>";
+
+
+            return html;
+        }
+
+        function procesarFechaNacimiento(fechaNacimiento){
+            let html="<h3>Fecha de nacimiento:</h3>";
+
+            let fecha = new Date(fechaNacimiento);
+            html += "<p>Fecha de nacimiento: " + fecha.toLocaleDateString() + "</p>";
+            let dia = fecha.getDate();
+            html += "<p>Día de nacimiento: " + dia + "</p>";
+            let diaSemana = fecha.getDay();
+            let diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+            html += "<p>Día de la semana de nacimiento: " + diasSemana[diaSemana] + "</p>";
+            let diaDeLaSemanaNumero = fecha.getDay();
+            html += "<p>Día de la semana (número): " + diaDeLaSemanaNumero + "</p>";
+            let mes = fecha.getMonth() + 1; // Los meses comienzan desde 0
+            html += "<p>Mes de nacimiento: " + mes + "</p>";
+            let anio = fecha.getFullYear();
+            html += "<p>Año de nacimiento: " + anio + "</p>";
+            let hora = fecha.getHours();
+            html += "<p>Hora de nacimiento: " + hora + "</p>";
+            let minutos = fecha.getMinutes();
+            html += "<p>Minutos de nacimiento: " + minutos + "</p>";
+            let segundos = fecha.getSeconds();
+            html += "<p>Segundos de nacimiento: " + segundos + "</p>";
+            let milisegundos = fecha.getMilliseconds();
+            html += "<p>Milisegundos de nacimiento: " + milisegundos + "</p>";
+            let numeroMilisegundos = fecha.getTime();
+            html += "<p>Número de milisegundos desde el 1 de enero de 1970 hasta la fecha de nacimiento: " + numeroMilisegundos + "</p>";
+            let diferenciaGmt = fecha.getTimezoneOffset();
+            html += "<p>Diferencia horaria con GMT (en minutos): " + diferenciaGmt + "</p>";
+            let fechaUtc = fecha.getUTCDate();
+            html += "<p>Día de la fecha en formato UTC: " + fechaUtc + "</p>";
+            let fechaParseada = Date.parse(fechaNacimiento);
+            html += "<p>Fecha de nacimiento en milisegundos desde el 1 de enero de 1970: " + fechaParseada + "</p>";
+            let reestablecerAnio = fecha.setFullYear(2000);
+            html += "<p>Fecha de nacimiento con año reestablecido a 2000: " + new Date(reestablecerAnio).toLocaleDateString() + "</p>";
+            let reestablecerMes = fecha.setMonth(0); // Enero
+            html += "<p>Fecha de nacimiento con mes reestablecido a enero: " + new Date(reestablecerMes).toLocaleDateString() + "</p>";
+            let reestablecerDia = fecha.setDate(1);
+            html += "<p>Fecha de nacimiento con día reestablecido a 1: " + new Date(reestablecerDia).toLocaleDateString() + "</p>";
+            let reestablecerHora = fecha.setHours(12);
+            html += "<p>Fecha de nacimiento con hora reestablecida a 12: " + new Date(reestablecerHora).toLocaleString() + "</p>";
+            let reestablecerMinutos = fecha.setMinutes(30);
+            html += "<p>Fecha de nacimiento con minutos reestablecidos a 30: " + new Date(reestablecerMinutos).toLocaleString() + "</p>";
+            let reestablecerSegundos = fecha.setSeconds(45);
+            html += "<p>Fecha de nacimiento con segundos reestablecidos a 45: " + new Date(reestablecerSegundos).toLocaleString() + "</p>";
+            let reestablecerMilisegundos = fecha.setMilliseconds(500);
+            html += "<p>Fecha de nacimiento con milisegundos reestablecidos a 500: " + new Date(reestablecerMilisegundos).toLocaleString() + "</p>";
+            let fechaActual = new Date();
+            let diferenciaTiempo = fechaActual - fecha;
+            html += "<p>Diferencia de tiempo entre la fecha actual y la fecha de nacimiento: " + diferenciaTiempo + " milisegundos</p>";
+
+            return html;
+        }
+
+        function procesarNumero(numero){
+            let html="<h3>Número:</h3>";
+
+            let numeroParseado = parseFloat(numero);
+            html += "<p>Número parseado: " + numeroParseado + "</p>";
+            let numeroRedondeado = Math.round(numeroParseado);
+            html += "<p>Número redondeado: " + numeroRedondeado + "</p>";
+            let numeroEntero = Math.floor(numeroParseado);
+            html += "<p>Número entero (redondeo hacia abajo): " + numeroEntero + "</p>";
+            let numeroDecimal = numeroParseado - numeroEntero;
+            html += "<p>Parte decimal del número: " + numeroDecimal + "</p>";
+            let numeroAbsoluto = Math.abs(numeroParseado);
+            html += "<p>Valor absoluto del número: " + numeroAbsoluto + "</p>";
+            let numeroExponencial = numeroParseado.toExponential();
+            html += "<p>Número en notación exponencial: " + numeroExponencial + "</p>";
+            let numeroFijo = numeroParseado.toFixed(2);
+            html += "<p>Número con dos decimales: " + numeroFijo + "</p>";
+            let numeroPrecision = numeroParseado.toPrecision(4);
+            html += "<p>Número con precisión de 4 dígitos: " + numeroPrecision + "</p>";
+            let esNaN = isNaN(numeroParseado);
+            html += "<p>¿El número es NaN? " + esNaN + "</p>";
+            let esFinito = isFinite(numeroParseado);
+            html += "<p>¿El número es finito? " + esFinito + "</p>";
+
+            let numeroAleatorio = Math.random();
+            html += "<p>Número aleatorio entre 0 y 1: " + numeroAleatorio + "</p>";
+            let numeroAleatorioRango = Math.floor(Math.random() * 100) + 1; // Entre 1 y 100
+            html += "<p>Número aleatorio entre 1 y 100: " + numeroAleatorioRango + "</p>";
+            let numeroMaximo = Math.max(numeroParseado, 10, 20);
+            html += "<p>Número máximo entre el número ingresado, 10 y 20: " + numeroMaximo + "</p>";
+            let numeroMinimo = Math.min(numeroParseado, 10, 20);    
+            html += "<p>Número mínimo entre el número ingresado, 10 y 20: " + numeroMinimo + "</p>";
+            let numeroRaizCuadrada = Math.sqrt(numeroParseado);
+            html += "<p>Raíz cuadrada del número: " + numeroRaizCuadrada + "</p>";
+            let numeroPotencia = Math.pow(numeroParseado, 2);
+            html += "<p>Número elevado al cuadrado: " + numeroPotencia + "</p>";
+            let numeroSeno = Math.sin(numeroParseado);
+            html += "<p>Seno del número: " + numeroSeno + "</p>";
+            let numeroCoseno = Math.cos(numeroParseado);
+            html += "<p>Coseno del número: " + numeroCoseno + "</p>";
+            let numeroTangente = Math.tan(numeroParseado);
+            html += "<p>Tangente del número: " + numeroTangente + "</p>";
+            let numeroLogaritmo = Math.log(numeroParseado);
+            html += "<p>Logaritmo natural del número: " + numeroLogaritmo + "</p>";
+            let numeroLogaritmoBase10 = Math.log10(numeroParseado);
+            html += "<p>Logaritmo base 10 del número: " + numeroLogaritmoBase10 + "</p>";
+            let numeroEnteroSuperior = Math.ceil(numeroParseado);
+            html += "<p>Número entero superior (redondeo hacia arriba): " + numeroEnteroSuperior + "</p>";
+            let numeroEnteroInferior = Math.floor(numeroParseado);
+            html += "<p>Número entero inferior (redondeo hacia abajo): " + numeroEnteroInferior + "</p>";
+            let numeroTruncado = Math.trunc(numeroParseado);
+            html += "<p>Número truncado (sin decimales): " + numeroTruncado + "</p>";
+            let numeroRedondeadoAEntero = Math.round(numeroParseado);
+            html += "<p>Número redondeado al entero más cercano: " + numeroRedondeadoAEntero + "</p>";
+            
+
+            return html;
+        }
+
+    </script>
+</head>
+<body>
+    <form action="">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"><br><br>
+
+        <label for="fechaNacimiento">Fecha de nacimiento:</label>
+        <input type="date" id="fechaNacimiento" name="fechaNacimiento"><br><br>
+
+        <label for="numero">Número:</label>
+        <input type="number" id="numero" name="numero"><br><br>
+
+        <button type="button" onclick="enviarDatos()">Enviar</button>
+    </form>
+</body>
+</html>
