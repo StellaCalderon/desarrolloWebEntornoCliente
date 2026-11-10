@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang='es'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Compro oro</title>
+    <link rel='stylesheet' href='main.css'>
+</head>
+
+<body>
+
+    <!-- le pongo un css rosa -->
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff0f5;
+            color: #d62684;
+        }
+
+        button {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff0f5;
+            background-color: #d62684;
+        }
+    </style>
+
+    <h1>Sistema de Compro Oro</h1>
+
+    <!-- hago botoncitos para llamar a las funciones -->
+    <div>
+        <button onclick="mostrarPreciosGramo()">Mostrar Precios Actuales</button>
+        <button onclick="mostrarFormularioCalculo()">Calcular Valor de Joya</button>
+        <button onclick="mostrarFormularioOro()">Actualizar Precio Oro</button>
+        <button onclick="mostrarFormularioPlata()">Actualizar Precio Plata</button>
+        <button onclick="salirAplicacion()">Salir</button>
+    </div>
+
+    <p id="resultado">Selecciona una opción</p>
+
+
+    <script>
+
+        let precioOro = 120;
+        let precioPlata = 1.75;
+
+        // esta función la uso para imprimir en la pantalla
+        function htmlEnPantalla(mensaje) {
+            let p = document.getElementById("resultado");
+            p.innerHTML = mensaje;
+        }
+
+        //muestro los precios
+        function mostrarPreciosGramo() {
+            let texto = `<strong>Precios por Gramo:</strong><br>
+            - Oro: ${precioOro}€<br>
+            - Plata: ${precioPlata}€`
+
+            htmlEnPantalla(texto);
+        }
+
+        // hago una función para calcular el valor con un select para elegir si es oro u plata donde llamo a la función para calcular el precio
+        function mostrarFormularioCalculo() {
+            let formulario = `<strong>Calcular Valor de una Joya:</strong><br><br>
+            Seleccione el material:<br>
+            <select id="materialJoya">
+                <option value="oro">Oro</option>
+                <option value="plata">Plata</option>
+            </select><br><br>
+                Ingresa el peso en gramos:<br>
+                <input type="number" id="pesoJoya" placeholder="273234873 gramitos"><br><br>
+                <button onclick="ejecutarCalculoJoya()">Calcular</button>`;
+
+            htmlEnPantalla(formulario);
+        }
+
+        // compruebo que sea un número mayor que 0 y hago los cálculos para saber cuánto cuesta lo que me trae el cliente
+
+        function ejecutarCalculoJoya() {
+            let material = document.getElementById("materialJoya").value;
+            let pesoInput = document.getElementById("pesoJoya").value;
+            let peso = parseFloat(pesoInput);
+
+            if (isNaN(peso) || peso <= 0) {
+                alert("Por favor, pon un número mayor que 0.");
+                return;
+            }
+
+            let precioGramoActual;
+
+            if (material == "oro") {
+                precioGramoActual = precioOro;
+            } else {
+                precioGramoActual = precioPlata;
+            }
+
+            let totalPagar = peso * precioGramoActual;
+
+            let resultado = `<strong>Resultado:</strong><br>
+            Material: ${material}<br>
+            Peso: ${peso} gramos<br>
+            Precio por gramo: ${precioGramoActual}€<br>
+            <strong>Total: ${totalPagar}€</strong>`;
+
+            htmlEnPantalla(resultado);
+        }
+
+        // enseño el precio acutal del oro y doy la opción de cambiarlo llamando a la función de cambiar el precio del oro
+        function mostrarFormularioOro() {
+            let formulario = `<strong>Actualizar Precio del Oro:</strong><br><br>
+            Precio actual: ${precioOro}€<br><br>
+            Nuevo precio por gramo:<br>
+            <input type="number" id="nuevoOro" placeholder="0.34 €"><br><br>
+            <button onclick="guardarNuevoOro()">Guardar Precio</button>`;
+
+            htmlEnPantalla(formulario);
+        }
+
+        //compruebo que el precio por el que quiero cambiarlo es válido y lo cambio
+        function guardarNuevoOro() {
+            const nuevoPrecio = parseFloat(document.getElementById("nuevoOro").value);
+
+            if (isNaN(nuevoPrecio) || nuevoPrecio <= 0) {
+                alert("El precio ingresado no es válido. Debe ser mayor a 0.");
+                return;
+            }
+
+            precioOro = nuevoPrecio;
+            htmlEnPantalla(`El nuevo precio del gramo de oro es <strong>${precioOro}€</strong>.`);
+        }
+
+        // enseño el precio acutal de la plata y doy la opción de cambiarlo llamando a la función de cambiar el precio de la plata
+
+        function mostrarFormularioPlata() {
+            let formulario = `<strong>Actualizar Precio de la Plata:</strong><br><br>
+            Precio actual: ${precioPlata}€<br><br>
+            Nuevo precio por gramo:<br>
+            <input type="number" id="nuevaPlata" placeholder="2222222.4€"><br><br>
+            <button onclick="guardarNuevaPlata()">Guardar Precio</button>`;
+            htmlEnPantalla(formulario);
+        }
+
+        //compruebo que el precio por el que quiero cambiarlo es válido y lo cambio
+
+        function guardarNuevaPlata() {
+            const nuevoPrecio = parseFloat(document.getElementById("nuevaPlata").value);
+
+            if (isNaN(nuevoPrecio) || nuevoPrecio <= 0) {
+                alert("El precio está mal. Debe ser mayor a 0.");
+                return;
+            }
+
+            precioPlata = nuevoPrecio;
+            htmlEnPantalla(`El nuevo precio del gramo de plata es <strong>${precioPlata}€</strong>.`);
+        }
+
+        // muestro mensajito de adiós porque el usuario quiere salir
+        function salirAplicacion() {
+            htmlEnPantalla("<strong>Chaito :)</strong>");
+        }
+    </script>
+</body>
+
+</html>

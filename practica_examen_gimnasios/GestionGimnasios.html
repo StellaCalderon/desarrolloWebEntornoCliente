@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let dato, nombreG1, numeroSociosG1, nombreG2, numeroSociosG2;
+    </script>
+</head>
+
+<body>
+    <script>
+
+        try {
+
+
+            nombreG1 = pedirDato("Introduce el nombre del gimnasio 1:", "nombre");
+            numeroSociosG1 = pedirDato("Introduce el número de socios del gimnasio 1:", "numero");
+            nombreG2 = pedirDato("Introduce el nombre del gimnasio 2:", "nombre");
+            numeroSociosG2 = pedirDato("Introduce el número de socios del gimnasio 2:", "numero");
+
+        } catch (error) {
+            alert("Se ha producido un error: " + error.message);
+        }
+
+        mostrarDatosGimnasios(nombreG1, numeroSociosG1, nombreG2, numeroSociosG2);
+        opciones();
+        function pedirDato(mensaje, tipo) {
+            do {
+                dato = prompt(mensaje);
+
+            } while (!validarDato(dato, tipo));
+            return dato;
+        }
+
+
+        function validarDato(dato, tipo) {
+            if (tipo == "nombre") {
+                return validarNombre(dato);
+            } else if (tipo == "numero") {
+                return validarNumeros(dato);
+            }
+        }
+
+        function validarNumeros(numero) {
+            if (numero < 0 || isNaN(numero) || numero === "") {
+                alert("Número inválido. Debe ser un número mayor o igual a 0.");
+                return false;
+            }
+            return true;
+        }
+
+        function validarNombre(nombre) {
+            if (nombre === "" || nombre === null || nombre.length < 3 || nombre.length > 50) {
+                alert("Nombre inválido. Debe tener entre 3 y 50 caracteres.");
+                return false;
+            }
+            return true;
+        }
+
+        function mostrarDatosGimnasios(nombreG1, numeroSociosG1, nombreG2, numeroSociosG2) {
+            console.log("---GIMNASIOS---");
+            console.log("Gimnasio 1: " + nombreG1 + " con " + numeroSociosG1 + " socios.");
+            console.log("Gimnasio 2: " + nombreG2 + " con " + numeroSociosG2 + " socios.");
+            console.log("\n");
+        }
+
+        function opciones() {
+            let opcion = prompt("Opciones:\nA. Mostrar datos de los gimnasios\nB. Calcular indicadores de los gimnasios\nC. Modificar datos de los gimnasios\nD. Comparar gimnasios\nS. Salir");
+            return opcion.toLowerCase();
+        }
+        function validarOpciones(opcion){
+        
+            switch(opcion){
+                case "a":
+            }
+        }
+    </script>
+</body>
+
+</html>
