@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let precioEntrada = 1.7;
+        const AFORO_MAX = 10;
+        let nombreAtraccion = "Atracción 1";
+        let entradasVendidas = 0;
+
+        mostrarMenuPrincipal();
+
+
+
+        function mostrarMenuPrincipal() {
+            let opcionValida = false;
+            let opcionSeleccionada;
+            while (opcionValida == false) {
+                let texto = `--- OPCIONES MENÚ PRINCIPAL ---`;
+                texto += `\n\n`;
+                texto += `1. Mostrar información de la casa del terror.\n`;
+                texto += `2. Vender entradas.\n`;
+                texto += `3. Consultar recaudación.\n`;
+                texto += `4. Consultar plazas disponibles.\n`;
+                texto += `5. Cambiar el precio de la entrada.\n`;
+                texto += `6. Salir\n`;
+
+                opcionSeleccionada = prompt(texto);
+                console.log(opcionSeleccionada);
+                opcionValida = hacerSeleccionMenu(opcionSeleccionada);
+            }
+            return opcionSeleccionada;
+        }
+
+        function hacerSeleccionMenu(opcionSeleccionada) {
+
+            opcionSeleccionada = parseInt(opcionSeleccionada);
+            if (isNaN(opcionSeleccionada)) {
+                console.log("no es un número");
+                alert("La opción seleccionada no es un número");
+                return false;
+            }
+            else {
+                console.log("si es un número");
+                switch (opcionSeleccionada) {
+                    case 1:
+                        mostrarInformacion();
+                        mostrarMenuPrincipal();
+                        return true;
+                    case 2:
+                        venderEntradas();
+                        mostrarMenuPrincipal();
+                        return true;
+                    case 3:
+                        consultarRecaudacion();
+                        mostrarMenuPrincipal();
+                        return true;
+                    case 4:
+                        alert(`Quedan ${consultarPlazasDisponibles()} plazas disponibles para la casa del terror ${nombreAtraccion}`);
+                        mostrarMenuPrincipal();
+                        return true;
+                    case 5:
+                        cambiarPrecio();
+                        mostrarMenuPrincipal();
+                        return true;
+                    case 6:
+                        alert(`Chaito pescaito :)`);
+                        return true;
+                    default:
+                        alert(`La opción no está disponible.`)
+                        return false;
+                }
+
+            }
+        }
+
+        function mostrarInformacion() {
+            let texto = `--- MENÚ DE INFORMACIÓN ---\n\n`;
+            texto += `Nombre de la atracción: ${nombreAtraccion}\n`;
+            texto += `Entradas vendidas: ${entradasVendidas}\n`;
+            texto += `Precio de cada entrada: ${precioEntrada}€\n`;
+            texto += `Aforo máximo: ${AFORO_MAX}\n`;
+            alert(texto);
+        }
+
+        function venderEntradas() {
+
+            let cantidadAComprar;
+            let cantidadValida = false;
+
+            while (cantidadValida == false) {
+                cantidadAComprar = prompt(`Ingresa la cantidad de entradas que quieres comprar:`);
+                if (isNaN(cantidadAComprar)) {
+                    alert("La cantidad a comprar no es válida");
+                } else {
+                    cantidadAComprar = parseInt(cantidadAComprar);
+                    let cantidadTotalEntradas = entradasVendidas + cantidadAComprar;
+                    if (cantidadAComprar <= 0) {
+                        alert("El número debe ser > a 0");
+                    } else if (cantidadTotalEntradas > AFORO_MAX) {
+                        alert(`El número no debe superar el aforo máximo.\nEl aforo máximo son ${AFORO_MAX}\nQuedan ${consultarPlazasDisponibles()} entradas disponibles.`);
+                    } else {
+                        entradasVendidas = cantidadTotalEntradas;
+                        alert("Se ha confirmado la compra.");
+                        cantidadValida = true;
+                    }
+                }
+            }
+
+
+
+        }
+
+
+        function consultarRecaudacion() {
+            let texto = `--- RECAUDACIÓN ---`;
+            texto += `\n\n`;
+            texto += `Se ha recaudado en total: ${entradasVendidas*precioEntrada}€`;
+            alert(texto);
+        }
+
+        function consultarPlazasDisponibles(){
+            let plazasDisponibles = AFORO_MAX - entradasVendidas;
+            
+            return plazasDisponibles;
+        }
+   
+   function cambiarPrecio(){
+    let precioNuevo;
+let esValido=false;
+while(!esValido){
+    precioNuevo=prompt(`Introduce el nuevo precio:`);
+
+    if(isNaN(precioNuevo)){
+        alert(`El nuevo precio no es válido porque no es un número`);
+    }else if(precioNuevo<=0){
+        alert(`El precio debe ser > 0`);
+    }else{
+        precioEntrada=precioNuevo;
+        esValido=true;
+        alert(`Se ha modificado el precio de la entrada, ahora es ${precioEntrada}€`);
+    }
+}
+   }
+   </script>
+</body>
+
+</html>

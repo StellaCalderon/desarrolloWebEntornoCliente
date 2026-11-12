@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let email;
+        let password;
+        let entradaCliente;
+
+        let lista = [];
+
+
+        let numeroOpcion;
+        do {
+            numeroOpcion = parseInt(mostrarOpciones());
+            hacerSeleccion(numeroOpcion);
+        } while (numeroOpcion !== 4);
+
+        function hacerSeleccion(opcionElegida) {
+            switch (opcionElegida) {
+                case 1:
+                    registrarUsuario();
+                    break;
+                case 2:
+                    mostrarUsuarios();
+                    break;
+                case 3:
+                    let usuarioABuscar;
+                    do {
+                        usuarioABuscar = prompt(`Ingresa el email que quieras buscar: `);
+
+                    } while (!emailValido(usuarioABuscar));
+                    buscarCuenta(usuarioABuscar);
+                    break;
+                case 4:
+
+                    alert("Chaitoo :)");
+                    break;
+                default:
+                    alert("Algo salió mal.");
+                    break;
+            }
+        }
+
+        function mostrarOpciones() {
+            let opcion;
+
+            do {
+                opcion = prompt(`OPCIONES:\n\n 1. Registrar nueva cuenta\n 2.Mostrar cuentas guardadas\n 3.Buscar cuentas\n 4.Salir del menú principal\n\n` +
+                    `Elige una de las opciones (1-4):`);
+            } while (!validarNumeroOpciones(opcion));
+            return opcion;
+
+        }
+
+        function validarNumeroOpciones(opcion) {
+            if (isNaN(opcion) || !opcion || opcion > 4 || opcion < 1) {
+                alert(`El número introducido no es válido.`);
+                return false;
+            }
+            return true;
+        }
+
+        function buscarCuenta(cuentaABuscar) {
+
+            let encontrado = false;
+
+            for (let cuenta of lista) {
+
+                if (cuenta.email === cuentaABuscar) {
+
+                    alert(`Email: ${cuenta.email}\nPassword: ${cuenta.password}`);
+
+                    encontrado = true;
+                }
+            }
+
+            if (!encontrado) {
+                alert(`La cuenta ${cuentaABuscar} no existe`);
+            }
+        }
+
+
+        function registrarUsuario() {
+            do {
+                entradaCliente = prompt("Introduce el email con el siguiente formato 'email;contraseña'");
+                if (entradaCliente && entradaCliente.includes(";")) {
+                    entradaCliente = entradaCliente.trim();
+                    let partes = entradaCliente.split(";");
+
+                    if (partes.length == 2) {
+                        email = partes[0];
+                        password = partes[1];
+                    } else {
+                        email = null;
+                        password = null;
+                        alert("Debes introducir solamente un email y una contraseña");
+                    }
+
+                } else {
+                    email = null;
+                    password = null;
+                    alert("Falta el ';' como separador");
+
+                }
+
+            } while (!emailValido(email) || !passwordValida(password));
+
+            let usuarioCompleto = {
+                email: email,
+                password: password
+            };
+
+            lista.push(usuarioCompleto);
+        }
+
+
+        function mostrarUsuarios() {
+
+            if (lista.length == 0) {
+                alert("No hay usuarios registrados.");
+            } else {
+
+                let textoUsuarios = "---- USUARIOS ----\n\n";
+
+                for (let usuario of lista) {
+                    textoUsuarios += `Email: ${usuario.email}\n`;
+                    textoUsuarios += `Password: ${usuario.password}\n\n`;
+                }
+
+                alert(textoUsuarios);
+            }
+
+        }
+
+        function emailValido(email) {
+            if (email == null || !email.includes("@") || !email.includes(".")) {
+                return false;
+            }
+            return true;
+        }
+
+        function passwordValida(password) {
+            //Si pongo password.trim()==="" se quitan los espacios y sirve por las 2 últimas
+            //poner !password es como poner lo de null, undefined, etc
+
+            if (password == null || password.length < 3 || password == " " || password == "") {
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+
+</html>
