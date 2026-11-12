@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let nombreGimnasio1 = "";
+        let nombreGimnasio2 = "";
+        let numeroTotalSociosG1 = 0;
+        let numeroTotalSociosG2 = 0;
+
+        menuPrincipal();
+
+        function menuPrincipal() {
+            let textoMenu = "";
+            let opcionUsuario;
+            let esCorrecta = false;
+
+            while (opcionUsuario != "s") {
+
+                textoMenu = `--- OPCIONES ---\n\n`;
+
+                textoMenu += `A. Mostrar los gimnasios`;
+                textoMenu += `\n`;
+                textoMenu += `B. Calcular indicadores`;
+                textoMenu += `\n`;
+                textoMenu += `C. Modificar los datos`;
+                textoMenu += `\n`;
+                textoMenu += `D. Comparar los gimnasios`;
+                textoMenu += `\n`;
+                textoMenu += `S. Salir`;
+                textoMenu += `\n`;
+
+                opcionUsuario = prompt(textoMenu);
+                opcionUsuario = opcionUsuario.toLowerCase();
+                esCorrecta = opcionCorrecta(opcionUsuario);
+                seleccion(opcionUsuario);
+            }
+        }
+
+        function seleccion(opcionElegida) {
+            switch (opcionElegida) {
+                case "a":
+                    mostrarGimnasios();
+                    break;
+                case "b":
+                    calcularIndicadores();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        function mostrarGimnasios() {
+            let texto = `--- GIMNASIOS ---\n\n`;
+            texto += `Nombre gimnasio 1: ${nombreGimnasio1}\n`;
+            texto += `Número socios gimnasio 1: ${numeroTotalSociosG1}\n\n`;
+            texto += `Nombre gimnasio 2: ${nombreGimnasio2}\n`;
+            texto += `Número socios gimnasio 1: ${numeroTotalSociosG2}\n`;
+
+            alert(texto);
+
+        }
+
+        function calcularIndicadores() {
+            let opcionValida = false;
+            let opcion;
+            let gimnasio;
+
+            while (!opcionValida) {
+                let texto = `De qué gimnasio quieres calcular los indicadores?\n\n`;
+                texto += `1. ${nombreGimnasio1}\n`;
+                texto += `2. ${nombreGimnasio1}\n`;
+
+                opcion = prompt(texto);
+                opcion = parseInt(opcion);
+                opcionValida = opcionGimnasio(opcion);
+                gimnasio = seleccionarGimnasio(opcion);
+            }
+
+            let numeroValido = false;
+            while (!numeroValido) {
+                let texto = `--- GIMNASIO ${gimnasio.nombre}---\n\n`;
+                texto += `Cantidad de socios: ${gimnasio.socios}\n`;
+                texto += `Cuántos quieres usar de referencia?`;
+
+                let referenciaUsuario = prompt(texto);
+                referenciaUsuario = parseInt(referenciaUsuario);
+                if (!isNaN(referenciaUsuario) || referenciaUsuario.trim() != "") {
+                    numeroValido = true;
+
+                    if (gimnasio.socios > referenciaUsuario) {
+                        alert("El fimnasio tiene más socios");
+                    } else if (gimnasio.socios < referenciaUsuario) {
+                        alert("El fimnasio tiene menos socios");
+
+                    } else if (gimnasio.socios == referenciaUsuario) {
+                        alert("El fimnasio tiene los mismos socios");
+
+                    }
+
+                }
+            }
+        }
+
+        function seleccionarGimnasio(opcion) {
+            let gimnasio;
+            if (opcion == 1) {
+                gimnasio = { nombre: nombreGimnasio1, socios: numeroTotalSociosG1 };
+                return gimnasio;
+            }
+            else {
+                gimnasio = { nombre: nombreGimnasio2, socios: numeroTotalSociosG2 };
+                return gimnasio;
+            }
+
+
+        }
+        function opcionGimnasio(respuesta) {
+            if (isNaN(respuesta) || respuesta.trim("")) {
+                alert("El gimnasio debe seleccionarse mediante un número (1-2)");
+                return false;
+            } else if (respuesta < 1 || respuesta > 2) {
+                alert("La opción debe ser 1 o 2");
+            } else {
+                console.log("El gimnasio se ha elegido bien");
+                return true;
+            }
+
+        }
+        function opcionCorrecta(opcion) {
+            if (opcion == "a" || opcion == "b" || opcion == "c" || opcion == "d" || opcion == "s") {
+                return true;
+            }
+            else {
+                alert(`La opción no es válida.`);
+                return false;
+            }
+        }
+
+    </script>
+</body>
+
+</html>

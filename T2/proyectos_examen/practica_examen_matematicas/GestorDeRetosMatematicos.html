@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto matemático</title>
+</head>
+
+<body>
+    <script>
+
+        // Array donde guardaremos todos los retos realizados.
+        let historialRetos = [];
+
+        menuPrincipal();
+
+        // Muestra el menú principal y permite elegir una opción.
+        function menuPrincipal() {
+
+            let opcionCorrecta = false;
+            let opcionUsuario;
+
+            while (opcionUsuario !== 4) {
+
+                let textoMenu = "";
+                textoMenu += "--- MENÚ PRINCIPAL ---\n\n";
+                textoMenu += "1. Realizar un reto\n";
+                textoMenu += "2. Ver historial\n";
+                textoMenu += "3. Ver estadísticas\n";
+                textoMenu += "4. Salir\n";
+
+                opcionCorrecta = false;
+
+                while (!opcionCorrecta) {
+
+                    opcionUsuario = prompt(textoMenu);
+
+                    // Comprobamos que la opción sea válida.
+                    opcionCorrecta = verificarNumero(opcionUsuario);
+
+                    if (opcionCorrecta) {
+                        opcionUsuario = parseInt(opcionUsuario);
+                    }
+                }
+
+                // Ejecutamos la opción seleccionada.
+                hacerSeleccion(opcionUsuario);
+            }
+
+            alert("¡Gracias por jugar!");
+
+        }
+
+        // Comprueba que la opción introducida sea un número entre 1 y 4.
+        function verificarNumero(numero) {
+
+            let numeroInt = parseInt(numero);
+
+            if (isNaN(numeroInt) || numero.trim() === "") {
+
+                alert("La opción seleccionada no es válida, debes introducir un número.");
+
+                return false;
+
+            } else if (numeroInt < 1 || numeroInt > 4) {
+
+                alert("El número debe estar entre las opciones 1 y 4.");
+
+                return false;
+
+            } else {
+
+                return true;
+            }
+        }
+
+        // Ejecuta la funcionalidad correspondiente a la opción seleccionada.
+        function hacerSeleccion(opcionUsuario) {
+
+            switch (opcionUsuario) {
+
+                case 1:
+                    retoMatematico();
+                    break;
+
+                case 2:
+                    mostrarHistorial();
+                    break;
+
+                case 3:
+                    mostrarEstadisticas();
+                    break;
+
+                case 4:
+                    break;
+
+            }
+
+        }
+
+        // Genera un reto matemático y comprueba la respuesta del usuario.
+        function retoMatematico() {
+
+            // Generamos dos números aleatorios entre 1 y 100.
+            let primerNumero = Math.floor(Math.random() * 100) + 1;
+            let segundoNumero = Math.floor(Math.random() * 100) + 1;
+
+            // Elegimos una operación aleatoria.
+            let numeroOperacion = Math.floor(Math.random() * 3) + 1;
+
+            let simboloOperacion = "";
+            let resultadoCorrecto = 0;
+
+            switch (numeroOperacion) {
+
+                case 1:
+                    simboloOperacion = "+";
+                    resultadoCorrecto = calcularResultado(primerNumero, segundoNumero, simboloOperacion);
+                    break;
+
+                case 2:
+                    simboloOperacion = "-";
+                    resultadoCorrecto = calcularResultado(primerNumero, segundoNumero, simboloOperacion);
+                    break;
+
+                case 3:
+                    simboloOperacion = "*";
+                    resultadoCorrecto = calcularResultado(primerNumero, segundoNumero, simboloOperacion);
+                    break;
+
+            }
+
+            // Mostramos la operación y pedimos la respuesta.
+            let respuestaUsuario;
+            let respuestaValida = false;
+
+            while (!respuestaValida) {
+
+                respuestaUsuario = prompt(
+                    primerNumero + " " + simboloOperacion + " " + segundoNumero + " = "
+                );
+
+                if (respuestaUsuario === null || respuestaUsuario.trim() === "" || isNaN(respuestaUsuario)) {
+
+                    alert("Debes introducir un número válido.");
+
+                } else {
+
+                    respuestaUsuario = Number(respuestaUsuario);
+                    respuestaValida = true;
+
+                }
+
+            }
+
+            // Comprobamos si la respuesta es correcta.
+            let respuestaCorrecta = respuestaUsuario === resultadoCorrecto;
+
+            if (respuestaCorrecta) {
+
+                alert("¡Muy bien! Has acertado.");
+
+            } else {
+
+                alert("¡Has fallado! El resultado correcto era: " + resultadoCorrecto);
+
+            }
+
+            // Guardamos el reto en el historial.
+            guardarEnHistorial(
+                primerNumero,
+                segundoNumero,
+                simboloOperacion,
+                respuestaUsuario,
+                respuestaCorrecta
+            );
+
+        }
+
+        // Calcula el resultado dependiendo de la operación.
+        function calcularResultado(primerNumero, segundoNumero, operacion) {
+
+            let resultado = 0;
+
+            switch (operacion) {
+
+                case "+":
+                    resultado = primerNumero + segundoNumero;
+                    break;
+
+                case "-":
+                    resultado = primerNumero - segundoNumero;
+                    break;
+
+                case "*":
+                    resultado = primerNumero * segundoNumero;
+                    break;
+
+            }
+
+            return resultado;
+
+        }
+
+        // Guarda los datos de un reto en el array del historial.
+        function guardarEnHistorial(primerNumero, segundoNumero, operacion, respuestaUsuario, respuestaCorrecta) {
+
+            let reto = {
+                numero1: primerNumero,
+                numero2: segundoNumero,
+                operacion: operacion,
+                respuesta: respuestaUsuario,
+                correcta: respuestaCorrecta
+            };
+
+            historialRetos.push(reto);
+
+        }
+
+        // Recorre el historial y muestra todos los retos realizados.
+        function mostrarHistorial() {
+
+            let textoHistorial = "";
+
+            if (historialRetos.length === 0) {
+
+                alert("Todavía no has realizado ningún reto.");
+
+            } else {
+
+                textoHistorial += "--- HISTORIAL DE RETOS ---\n\n";
+
+                for (let i = 0; i < historialRetos.length; i++) {
+
+                    textoHistorial += "Reto " + (i + 1) + "\n";
+
+                    textoHistorial += "Operación: "
+                        + historialRetos[i].numero1 + " "
+                        + historialRetos[i].operacion + " "
+                        + historialRetos[i].numero2 + "\n";
+
+                    textoHistorial += "Tu respuesta: "
+                        + historialRetos[i].respuesta + "\n";
+
+                    textoHistorial += "¿Correcta?: "
+                        + historialRetos[i].correcta + "\n\n";
+
+                }
+
+                alert(textoHistorial);
+
+            }
+
+        }
+
+        // Calcula y muestra las estadísticas de los retos realizados.
+        function mostrarEstadisticas() {
+
+            let totalRetos = historialRetos.length;
+            let retosAcertados = 0;
+            let retosFallados = 0;
+            let porcentajeAciertos = 0;
+
+            // Recorremos el historial para contar los aciertos y fallos.
+            for (let i = 0; i < historialRetos.length; i++) {
+
+                if (historialRetos[i].correcta) {
+
+                    retosAcertados++;
+
+                } else {
+
+                    retosFallados++;
+
+                }
+
+            }
+
+            // Evitamos dividir entre cero.
+            if (totalRetos > 0) {
+
+                porcentajeAciertos = (retosAcertados / totalRetos) * 100;
+
+            }
+
+            let textoEstadisticas = "";
+            textoEstadisticas += "--- ESTADÍSTICAS ---\n\n";
+            textoEstadisticas += "Total de retos: " + totalRetos + "\n";
+            textoEstadisticas += "Retos acertados: " + retosAcertados + "\n";
+            textoEstadisticas += "Retos fallados: " + retosFallados + "\n";
+            textoEstadisticas += "Porcentaje de aciertos: " + porcentajeAciertos.toFixed(2) + "%";
+
+            alert(textoEstadisticas);
+
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,83 +1,393 @@
+# Examen Tema 2 – Gestión de dos gimnasios
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script>
-        let dato, nombreG1, numeroSociosG1, nombreG2, numeroSociosG2;
-    </script>
+    <title>Gestión de gimnasios</title>
 </head>
 
 <body>
+
     <script>
 
-        try {
+        // VARIABLES GLOBALES
+        let nombreGimnasio1 = "";
+        let nombreGimnasio2 = "";
+        let numeroTotalSociosG1 = 0;
+        let numeroTotalSociosG2 = 0;
 
 
-            nombreG1 = pedirDato("Introduce el nombre del gimnasio 1:", "nombre");
-            numeroSociosG1 = pedirDato("Introduce el número de socios del gimnasio 1:", "numero");
-            nombreG2 = pedirDato("Introduce el nombre del gimnasio 2:", "nombre");
-            numeroSociosG2 = pedirDato("Introduce el número de socios del gimnasio 2:", "numero");
+        // INICIO DEL PROGRAMA
+        pedirDatosIniciales();
+        menuPrincipal();
 
-        } catch (error) {
-            alert("Se ha producido un error: " + error.message);
+
+        // FUNCIÓN PARA PEDIR LOS DATOS INICIALES
+        function pedirDatosIniciales() {
+
+            alert("--- DATOS DE LOS GIMNASIOS ---");
+
+            nombreGimnasio1 = pedirNombre("Introduce el nombre del primer gimnasio:");
+            nombreGimnasio2 = pedirNombre("Introduce el nombre del segundo gimnasio:");
+
+            numeroTotalSociosG1 = pedirNumeroSocios("Introduce el número de socios del primer gimnasio:");
+            numeroTotalSociosG2 = pedirNumeroSocios("Introduce el número de socios del segundo gimnasio:");
+
         }
 
-        mostrarDatosGimnasios(nombreG1, numeroSociosG1, nombreG2, numeroSociosG2);
-        opciones();
-        function pedirDato(mensaje, tipo) {
-            do {
-                dato = prompt(mensaje);
 
-            } while (!validarDato(dato, tipo));
-            return dato;
-        }
+        // FUNCIÓN PARA PEDIR UN NOMBRE
+        function pedirNombre(mensaje) {
 
+            let nombre;
+            let nombreValido = false;
 
-        function validarDato(dato, tipo) {
-            if (tipo == "nombre") {
-                return validarNombre(dato);
-            } else if (tipo == "numero") {
-                return validarNumeros(dato);
+            while (!nombreValido) {
+
+                nombre = prompt(mensaje);
+
+                if (nombre === null) {
+                    alert("Debes introducir un nombre.");
+                } else if (nombre.trim() === "") {
+                    alert("El nombre no puede estar vacío.");
+                } else {
+                    nombreValido = true;
+                }
+
             }
+
+            return nombre.trim();
         }
 
-        function validarNumeros(numero) {
-            if (numero < 0 || isNaN(numero) || numero === "") {
-                alert("Número inválido. Debe ser un número mayor o igual a 0.");
+
+        // FUNCIÓN PARA PEDIR UN NÚMERO DE SOCIOS VÁLIDO
+        function pedirNumeroSocios(mensaje) {
+
+            let numero;
+            let numeroValido = false;
+
+            while (!numeroValido) {
+
+                numero = prompt(mensaje);
+
+                if (numero === null || numero.trim() === "" || isNaN(Number(numero))) {
+                    alert("Debes introducir un número válido.");
+                } else if (Number(numero) < 0) {
+                    alert("El número de socios no puede ser negativo.");
+                } else {
+                    numero = Number(numero);
+                    numeroValido = true;
+                }
+
+            }
+
+            return numero;
+        }
+
+
+        // MENÚ PRINCIPAL
+        function menuPrincipal() {
+
+            let opcionUsuario;
+
+            while (opcionUsuario !== "s") {
+
+                let textoMenu = "--- MENÚ PRINCIPAL ---\n\n";
+
+                textoMenu += "A. Mostrar los gimnasios\n";
+                textoMenu += "B. Calcular indicadores\n";
+                textoMenu += "C. Modificar los datos\n";
+                textoMenu += "D. Comparar los gimnasios\n";
+                textoMenu += "S. Salir\n";
+
+                opcionUsuario = prompt(textoMenu);
+
+                if (opcionUsuario === null) {
+                    alert("Debes seleccionar una opción.");
+                } else {
+
+                    opcionUsuario = opcionUsuario.toLowerCase();
+
+                    if (opcionCorrecta(opcionUsuario)) {
+                        seleccion(opcionUsuario);
+                    }
+
+                }
+
+            }
+
+            alert("¡Gracias por utilizar el programa!");
+
+        }
+
+
+        // FUNCIÓN PARA VALIDAR LA OPCIÓN DEL MENÚ
+        function opcionCorrecta(opcion) {
+
+            if (opcion === "a" || opcion === "b" || opcion === "c" ||
+                opcion === "d" || opcion === "s") {
+
+                return true;
+
+            } else {
+
+                alert("La opción seleccionada no es válida.");
                 return false;
+
             }
-            return true;
+
         }
 
-        function validarNombre(nombre) {
-            if (nombre === "" || nombre === null || nombre.length < 3 || nombre.length > 50) {
-                alert("Nombre inválido. Debe tener entre 3 y 50 caracteres.");
-                return false;
-            }
-            return true;
-        }
 
-        function mostrarDatosGimnasios(nombreG1, numeroSociosG1, nombreG2, numeroSociosG2) {
-            console.log("---GIMNASIOS---");
-            console.log("Gimnasio 1: " + nombreG1 + " con " + numeroSociosG1 + " socios.");
-            console.log("Gimnasio 2: " + nombreG2 + " con " + numeroSociosG2 + " socios.");
-            console.log("\n");
-        }
+        // FUNCIÓN PARA EJECUTAR LA OPCIÓN SELECCIONADA
+        function seleccion(opcionElegida) {
 
-        function opciones() {
-            let opcion = prompt("Opciones:\nA. Mostrar datos de los gimnasios\nB. Calcular indicadores de los gimnasios\nC. Modificar datos de los gimnasios\nD. Comparar gimnasios\nS. Salir");
-            return opcion.toLowerCase();
-        }
-        function validarOpciones(opcion){
-        
-            switch(opcion){
+            switch (opcionElegida) {
+
                 case "a":
+                    mostrarGimnasios();
+                    break;
+
+                case "b":
+                    calcularIndicadores();
+                    break;
+
+                case "c":
+                    modificarDatos();
+                    break;
+
+                case "d":
+                    compararGimnasios();
+                    break;
+
+                case "s":
+                    break;
+
+                default:
+                    break;
+
             }
+
         }
+
+
+        // OPCIÓN A: MOSTRAR LOS GIMNASIOS
+        function mostrarGimnasios() {
+
+            let texto = "--- GIMNASIOS ---\n\n";
+
+            texto += "Nombre del gimnasio 1: " + nombreGimnasio1 + "\n";
+            texto += "Número de socios: " + numeroTotalSociosG1 + "\n\n";
+
+            texto += "Nombre del gimnasio 2: " + nombreGimnasio2 + "\n";
+            texto += "Número de socios: " + numeroTotalSociosG2 + "\n";
+
+            alert(texto);
+
+        }
+
+
+        // FUNCIÓN PARA SELECCIONAR UN GIMNASIO
+        function seleccionarGimnasio() {
+
+            let opcion;
+            let opcionValida = false;
+
+            while (!opcionValida) {
+
+                let texto = "--- SELECCIONAR GIMNASIO ---\n\n";
+
+                texto += "1. " + nombreGimnasio1 + "\n";
+                texto += "2. " + nombreGimnasio2 + "\n";
+
+                opcion = prompt(texto);
+
+                if (opcion !== null && (opcion === "1" || opcion === "2")) {
+                    opcionValida = true;
+                } else {
+                    alert("Debes seleccionar el gimnasio 1 o el gimnasio 2.");
+                }
+
+            }
+
+            return Number(opcion);
+
+        }
+
+
+        // OPCIÓN B: CALCULAR INDICADORES
+        function calcularIndicadores() {
+
+            let gimnasioSeleccionado = seleccionarGimnasio();
+
+            let nombre;
+            let numeroSocios;
+
+            if (gimnasioSeleccionado === 1) {
+
+                nombre = nombreGimnasio1;
+                numeroSocios = numeroTotalSociosG1;
+
+            } else {
+
+                nombre = nombreGimnasio2;
+                numeroSocios = numeroTotalSociosG2;
+
+            }
+
+            alert("Gimnasio seleccionado: " + nombre +
+                "\nNúmero actual de socios: " + numeroSocios);
+
+            let numeroReferencia = pedirNumeroSocios(
+                "¿Cuántos socios quieres utilizar como referencia?"
+            );
+
+            let diferencia = numeroSocios - numeroReferencia;
+
+            let texto = "--- COMPARACIÓN DE SOCIOS ---\n\n";
+
+            texto += "Gimnasio: " + nombre + "\n";
+            texto += "Socios actuales: " + numeroSocios + "\n";
+            texto += "Socios de referencia: " + numeroReferencia + "\n";
+            texto += "Diferencia: " + diferencia + "\n\n";
+
+            if (diferencia === 0) {
+
+                texto += "El gimnasio tiene el mismo número de socios que la referencia.";
+
+            } else if (diferencia > 0) {
+
+                texto += "El gimnasio tiene más socios que la referencia.";
+
+            } else {
+
+                texto += "El gimnasio tiene menos socios que la referencia.";
+
+            }
+
+            alert(texto);
+
+        }
+
+
+        // OPCIÓN C: MODIFICAR LOS DATOS
+        function modificarDatos() {
+
+            let gimnasioSeleccionado = seleccionarGimnasio();
+
+            let opcion;
+            let opcionValida = false;
+
+            while (!opcionValida) {
+
+                let texto = "--- MODIFICAR DATOS ---\n\n";
+
+                texto += "1. Modificar nombre\n";
+                texto += "2. Modificar número de socios\n";
+
+                opcion = prompt(texto);
+
+                if (opcion !== null && (opcion === "1" || opcion === "2")) {
+                    opcionValida = true;
+                } else {
+                    alert("Debes seleccionar la opción 1 o 2.");
+                }
+
+            }
+
+            if (opcion === "1") {
+
+                let nombreNuevo = pedirNombre("Introduce el nuevo nombre del gimnasio:");
+
+                if (gimnasioSeleccionado === 1) {
+                    nombreGimnasio1 = nombreNuevo;
+                } else {
+                    nombreGimnasio2 = nombreNuevo;
+                }
+
+                alert("El nombre se ha modificado correctamente.");
+
+            } else {
+
+                let numeroNuevo = pedirNumeroSocios("Introduce el nuevo número de socios:");
+
+                if (gimnasioSeleccionado === 1) {
+                    numeroTotalSociosG1 = numeroNuevo;
+                } else {
+                    numeroTotalSociosG2 = numeroNuevo;
+                }
+
+                alert("El número de socios se ha modificado correctamente.");
+
+            }
+
+            mostrarGimnasioSeleccionado(gimnasioSeleccionado);
+
+        }
+
+
+        // FUNCIÓN PARA MOSTRAR LOS DATOS DEL GIMNASIO SELECCIONADO
+        function mostrarGimnasioSeleccionado(gimnasioSeleccionado) {
+
+            let texto = "--- DATOS ACTUALIZADOS ---\n\n";
+
+            if (gimnasioSeleccionado === 1) {
+
+                texto += "Nombre: " + nombreGimnasio1 + "\n";
+                texto += "Número de socios: " + numeroTotalSociosG1;
+
+            } else {
+
+                texto += "Nombre: " + nombreGimnasio2 + "\n";
+                texto += "Número de socios: " + numeroTotalSociosG2;
+
+            }
+
+            alert(texto);
+
+        }
+
+
+        // OPCIÓN D: COMPARAR LOS GIMNASIOS
+        function compararGimnasios() {
+
+            let texto = "--- COMPARACIÓN DE GIMNASIOS ---\n\n";
+
+            texto += nombreGimnasio1 + ": " + numeroTotalSociosG1 + " socios\n";
+            texto += nombreGimnasio2 + ": " + numeroTotalSociosG2 + " socios\n\n";
+
+            if (numeroTotalSociosG1 > numeroTotalSociosG2) {
+
+                texto += "El gimnasio con más socios es " + nombreGimnasio1 + ".\n";
+                texto += "El gimnasio con menos socios es " + nombreGimnasio2 + ".\n\n";
+                texto += "Conclusión: " + nombreGimnasio1 +
+                    " tiene más socios que " + nombreGimnasio2 + ".";
+
+            } else if (numeroTotalSociosG2 > numeroTotalSociosG1) {
+
+                texto += "El gimnasio con más socios es " + nombreGimnasio2 + ".\n";
+                texto += "El gimnasio con menos socios es " + nombreGimnasio1 + ".\n\n";
+                texto += "Conclusión: " + nombreGimnasio2 +
+                    " tiene más socios que " + nombreGimnasio1 + ".";
+
+            } else {
+
+                texto += "Los dos gimnasios tienen el mismo número de socios.\n\n";
+                texto += "Conclusión: existe un empate entre ambos gimnasios.";
+
+            }
+
+            alert(texto);
+
+        }
+
     </script>
+
 </body>
 
 </html>
+```
