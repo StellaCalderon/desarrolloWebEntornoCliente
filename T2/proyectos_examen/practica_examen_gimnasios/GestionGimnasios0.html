@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let nombreG1;
+        let sociosG1;
+        let gimnasiosRegistrados = false;
+
+        menuPrincipal();
+        function menuPrincipal() {
+            let salir = false;
+            do {
+                let opciones = prompt("--- MUNÚ PRINCIPAL ---\n\n" +
+                    "1. mostrar los gimnasios\n" + "2.calcular indicadores\n");
+
+                switch (opciones) {
+                    case "1":
+                        alert("aa");
+                        modificarDatos();
+                        break;
+                    case "2":
+                        salir = true;
+                        alert("Salición");
+                        break;
+                    default:
+                        alert("no es válido");
+                }
+            } while (!salir);
+
+        }
+        function registro() {
+            do {
+                nombreG1 = prompt("Introdce nombre G1:");
+            } while (nombreG1 == "" || nombreG1 == null)
+            do {
+                sociosG1 = prompt("Introdce socios G1:");
+            } while (sociosG1 < 1);
+            do {
+                nombreG2 = prompt("Introdce nombre G2:");
+            } while (nombreG2 == "" || nombreG2 == null)
+            do {
+                sociosG2 = prompt("Introdce socios G2:");
+            } while (sociosG2 < 1);
+
+            gimnasiosRegistrados = true;
+        }
+        function modificarDatos() {
+            if (!gimnasiosRegistrados) {
+                alert("Debe registrar un gimnasio");
+                
+                document.write("<p>" + gimnasiosRegistrados + "</p>")
+
+            } else {
+                document.write("<p>" + gimnasiosRegistrados + "</p>")
+            }
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>

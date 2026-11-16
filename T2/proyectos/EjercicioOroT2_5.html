@@ -94,7 +94,7 @@
                 precioGramoActual = precioPlata;
             }
 
-            let totalPagar = peso * precioGramoActual;
+            let totalPagar = (peso * precioGramoActual).toFixed(2);
 
             let resultado = `<strong>Resultado:</strong><br>
             Material: ${material}<br>

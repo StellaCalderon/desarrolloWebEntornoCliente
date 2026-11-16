@@ -21,7 +21,7 @@
         function mostrarMenuPrincipal() {
             let opcionValida = false;
             let opcionSeleccionada;
-            while (opcionValida == false) {
+            while (!opcionValida) {
                 let texto = `--- OPCIONES MENÚ PRINCIPAL ---`;
                 texto += `\n\n`;
                 texto += `1. Mostrar información de la casa del terror.\n`;
@@ -121,34 +121,34 @@
         function consultarRecaudacion() {
             let texto = `--- RECAUDACIÓN ---`;
             texto += `\n\n`;
-            texto += `Se ha recaudado en total: ${entradasVendidas*precioEntrada}€`;
+            texto += `Se ha recaudado en total: ${entradasVendidas * precioEntrada}€`;
             alert(texto);
         }
 
-        function consultarPlazasDisponibles(){
+        function consultarPlazasDisponibles() {
             let plazasDisponibles = AFORO_MAX - entradasVendidas;
-            
+
             return plazasDisponibles;
         }
-   
-   function cambiarPrecio(){
-    let precioNuevo;
-let esValido=false;
-while(!esValido){
-    precioNuevo=prompt(`Introduce el nuevo precio:`);
 
-    if(isNaN(precioNuevo)){
-        alert(`El nuevo precio no es válido porque no es un número`);
-    }else if(precioNuevo<=0){
-        alert(`El precio debe ser > 0`);
-    }else{
-        precioEntrada=precioNuevo;
-        esValido=true;
-        alert(`Se ha modificado el precio de la entrada, ahora es ${precioEntrada}€`);
-    }
-}
-   }
-   </script>
+        function cambiarPrecio() {
+            let precioNuevo;
+            let esValido = false;
+            while (!esValido) {
+                precioNuevo = prompt(`Introduce el nuevo precio:`);
+
+                if (isNaN(precioNuevo)) {
+                    alert(`El nuevo precio no es válido porque no es un número`);
+                } else if (precioNuevo <= 0) {
+                    alert(`El precio debe ser > 0`);
+                } else {
+                    precioEntrada = precioNuevo;
+                    esValido = true;
+                    alert(`Se ha modificado el precio de la entrada, ahora es ${precioEntrada}€`);
+                }
+            }
+        }
+    </script>
 </body>
 
 </html>
