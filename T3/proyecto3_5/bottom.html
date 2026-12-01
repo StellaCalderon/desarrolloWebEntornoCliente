@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Resultados:</h2>
+    <p id="resultado-edad">Edad:</p>
+    <p id="resultado-math">Operaciones Math: -</p>
+    <p id="resultado-number">Número (2 decimales): -</p>
+    <p id="resultado-string">Texto (String): -</p>
+    <p id="resultado-navigator">Navegador (Navigator): -</p>
+    <p id="resultado-screen">Pantalla (Screen): -</p>
+  </body>
+  <script>
+    let infoNavegador = navigator.userAgent + " | Idioma: " + navigator.language;
+    let infoPantalla = screen.width + " x " + screen.height + " px (Disponible: " + screen.availWidth + " x " + screen.availHeight + " px)";
+
+    document.getElementById("resultado-navigator").textContent = "Navegador (Navigator): " + infoNavegador;
+    document.getElementById("resultado-screen").textContent = "Pantalla (Screen): " + infoPantalla;
+  </script>
+</html>

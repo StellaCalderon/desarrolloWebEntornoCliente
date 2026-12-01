@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <form id="formDatos">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" />
+      <label for="fechaNacimiento">Fecha de nacimiento:</label>
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" />
+      <label for="numero">Número:</label>
+      <input type="number" id="numero" name="numero" />
+      <button type="button" onclick="procesarFormulario()">
+        Procesar Datos
+      </button>
+    </form>
+    <div id="controles-window">
+      <h3>Control de ventana (window)</h3>
+      <button type="button" onclick="abrirVentana()">Abrir ventana</button>
+      <button type="button" onclick="moverVentana()">Mover ventana</button>
+      <button type="button" onclick="redimensionarVentana()">
+        Redimensionar ventana
+      </button>
+      <button type="button" onclick="cerrarVentana()">Cerrar ventana</button>
+    </div>
+    <div id="controles-history-location">
+      <h3>Historial y ubicación (history y location)</h3>
+      <button type="button" onclick="irAtras()">Atrás</button>
+      <button type="button" onclick="irAdelante()">Adelante</button>
+
+      <p id="url-actual">URL actual:</p>
+      <button type="button" onclick="redirigirPagina()">
+        Ir a otra página (newwindow.html)
+      </button>
+    </div>
+  </body>
+  <script>
+    document.getElementById("url-actual").textContent = "URL actual: " + window.location.href;
+
+    function irAtras() {
+      history.back();
+    }
+
+    function irAdelante() {
+      history.forward();
+    }
+
+    function redirigirPagina() {
+      location.href = "newwindow.html";
+    }
+    let ventanaSecundaria = null;
+    function abrirVentana() {
+      ventanaSecundaria = window.open(
+        "newwindow.html",
+        "ventanaSecundaria",
+        "width=500,height=350,top=100,left=100",
+      );
+    }
+    function moverVentana() {
+      if (ventanaSecundaria && !ventanaSecundaria.closed) {
+        ventanaSecundaria.moveBy(60, 40);
+        ventanaSecundaria.focus();
+      }
+    }
+    function redimensionarVentana() {
+      if (ventanaSecundaria && !ventanaSecundaria.closed) {
+        ventanaSecundaria.resizeBy(80, 60);
+        ventanaSecundaria.focus();
+      }
+    }
+    function cerrarVentana() {
+      if (ventanaSecundaria && !ventanaSecundaria.closed) {
+        ventanaSecundaria.close();
+      }
+    }
+    function procesarFormulario() {
+      let fechaNacimientoTexto =
+        document.getElementById("fechaNacimiento").value;
+      let docBottom = parent.frames["marcoBottom"].document;
+      let edadTexto = "Fecha no indicada";
+      if (fechaNacimientoTexto !== "") {
+        let fechaHoy = new Date();
+        let nacimiento = new Date(fechaNacimientoTexto);
+        let edad = fechaHoy.getFullYear() - nacimiento.getFullYear();
+        let mesDiff = fechaHoy.getMonth() - nacimiento.getMonth();
+        if (
+          mesDiff < 0 ||
+          (mesDiff === 0 && fechaHoy.getDate() < nacimiento.getDate())
+        ) {
+          edad--;
+        }
+        edadTexto = edad + " años";
+      }
+      docBottom.getElementById("resultado-edad").textContent =
+        "Edad: " + edadTexto;
+
+      let numero = parseFloat(document.getElementById("numero").value);
+      let mathTexto = "Número no válido";
+
+      if (!isNaN(numero)) {
+        let cuadrado = Math.pow(numero, 2);
+        let raizTexto = "";
+
+        if (numero >= 0) {
+          raizTexto = Math.sqrt(numero).toFixed(2);
+        } else {
+          raizTexto = "No definida para números negativos";
+        }
+
+        mathTexto =
+          "Raíz cuadrada: " +
+          raizTexto +
+          " | Potencia al cuadrado: " +
+          cuadrado;
+      }
+
+      docBottom.getElementById("resultado-math").textContent =
+        "Operaciones Math: " + mathTexto;
+
+      let numberTexto = "Número no válido";
+
+      if (!isNaN(numero)) {
+        numberTexto = numero.toFixed(2);
+      }
+
+      docBottom.getElementById("resultado-number").textContent =
+        "Número (2 decimales): " + numberTexto;
+
+      let nombre = document.getElementById("nombre").value.trim();
+      let stringTexto = "Nombre no indicado";
+
+      if (nombre !== "") {
+        let mayusculas = nombre.toUpperCase();
+        let cantidadCaracteres = nombre.length;
+        stringTexto =
+          "Mayúsculas: " + mayusculas + " | Caracteres: " + cantidadCaracteres;
+      }
+
+      docBottom.getElementById("resultado-string").textContent =
+        "Texto (String): " + stringTexto;
+    }
+  </script>
+</html>

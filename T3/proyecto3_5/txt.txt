@@ -1,0 +1,157 @@
+Aquí tienes tu chuleta de repaso con ejemplos cortitos para leer tranquila en el tren mañana antes del examen del **Tema 3**.
+
+---
+
+### 1. Marcos: `<frameset>` y `<frame>`
+
+Sustituye a `<body>` en el HTML principal. Usa `rows` (filas) o `cols` (columnas) y pon `name` a cada marco para hablar con él desde JS.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Principal</title>
+</head>
+<frameset rows="40%,60%">
+  <frame src="arriba.html" name="marcoArriba">
+  <frame src="abajo.html" name="marcoAbajo">
+</frameset>
+</html>
+
+```
+
+**Hablar de un marco a otro:**
+
+```javascript
+// Desde marcoArriba hacia marcoAbajo
+let docAbajo = parent.frames["marcoAbajo"].document;
+docAbajo.getElementById("salida").textContent = "Texto desde arriba";
+
+```
+
+---
+
+### 2. Formularios y leer/escribir en el DOM
+
+Pon `type="button"` en el botón para que no recargue la página solo.
+
+```html
+<input type="text" id="txtNombre">
+<input type="number" id="numPrecio">
+<button type="button" onclick="calcular()">Calcular</button>
+<p id="res"></p>
+
+<script>
+  function calcular() {
+    let nombre = document.getElementById("txtNombre").value.trim();
+    let precio = parseFloat(document.getElementById("numPrecio").value);
+
+    // Escribir texto plano o HTML
+    document.getElementById("res").textContent = nombre + " - " + precio;
+    // document.getElementById("res").innerHTML = "<strong>" + nombre + "</strong>";
+  }
+</script>
+
+```
+
+---
+
+### 3. `window` y ventanas secundarias (`window.open`)
+
+Guarda la ventana en una variable y comprueba siempre `ventana && !ventana.closed` antes de moverla, cambiarle tamaño, cambiar su URL o cerrarla.
+
+```javascript
+let win = null;
+
+function abrir() {
+  win = window.open("secundaria.html", "ventSec", "width=500,height=350,top=80,left=80");
+}
+
+function moverYCambiar() {
+  if (win && !win.closed) {
+    win.moveBy(50, 30);          // mueve relativo
+    win.resizeBy(40, 40);        // redimensiona relativo
+    win.location.href = "otra.html"; // cambia URL desde fuera
+    win.focus();
+  }
+}
+
+function cerrar() {
+  if (win && !win.closed) {
+    win.close();
+  }
+}
+
+```
+
+*(Si el código va dentro de la ventana secundaria y quiere tocar la que la abrió, usa `window.opener`).*
+
+---
+
+### 4. `location`, `history`, `navigator` y `screen`
+
+Lo que más suele pedirse de los objetos del navegador:
+
+```javascript
+// LOCATION: URL actual o redirigir
+console.log(location.href);
+location.href = "destino.html";
+
+// HISTORY: moverse por el historial
+history.back();    // atrás
+history.forward(); // adelante
+
+// NAVIGATOR: datos del navegador
+let infoNav = navigator.userAgent + " | Idioma: " + navigator.language;
+
+// SCREEN: resolución de pantalla
+let infoScreen = screen.width + "x" + screen.height + " (libre: " + screen.availWidth + "x" + screen.availHeight + ")";
+
+```
+
+---
+
+### 5. Objetos básicos: `Date`, `Math`, `Number` y `String`
+
+Ejemplos rápidos de los métodos más típicos:
+
+```javascript
+// DATE: ojo, getMonth() empieza en 0 (enero = 0, diciembre = 11)
+let hoy = new Date();
+let nac = new Date("2004-05-15");
+let edad = hoy.getFullYear() - nac.getFullYear();
+if (hoy.getMonth() < nac.getMonth() || (hoy.getMonth() === nac.getMonth() && hoy.getDate() < nac.getDate())) {
+  edad--;
+}
+
+// MATH: operaciones y redondeos
+let n = 9;
+let raiz = Math.sqrt(n);         // 3
+let pot = Math.pow(n, 2);        // 81
+let rnd = Math.round(4.6);       // 5 | Math.floor(4.9) -> 4 | Math.ceil(4.1) -> 5
+let azar = Math.random();        // entre 0 y 1
+
+// NUMBER: comprobar si no es número y formatear decimales
+if (!isNaN(n)) {
+  let dosDec = n.toFixed(2);     // "9.00" (devuelve string)
+}
+
+// STRING: limpiar, mayúsculas/minúsculas y longitud
+let saludo = "  hola daw  ".trim(); // "hola daw"
+let mayus = saludo.toUpperCase();   // "HOLA DAW"
+let largo = saludo.length;          // 8
+
+```
+
+---
+
+### Mini-checklist antes de entrar al aula
+
+* ¿Sin `<body>` en el `<frameset>`?
+* ¿`type="button"` en los botones de formulario?
+* ¿`parent.frames["nombre"].document` al tocar otro marco?
+* ¿`ventana && !ventana.closed` antes de usar `win.close()`, `win.moveBy()`, `win.resizeBy()` o `win.location.href`?
+* ¿`!isNaN(...)` y `parseFloat(...)` al leer números?
+
+Descansa ya esta noche, repásalo tranquila en el tren y ve con calma. ¡Mucho éxito mañana!

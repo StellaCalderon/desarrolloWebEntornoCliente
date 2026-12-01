@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planificador puente Diciembre</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <script>
+    //APARTADO DATE 1
+
+    let nombre = prompt("Introduce tu nombre:");
+    while (nombre === null || nombre.trim() == "") {
+      nombre = prompt("Por favor, introduce un nombre válido para continuar:");
+    }
+    let fechaActual = new Date();
+    let fechaLocal = fechaActual.toLocaleDateString();
+    let anioActual = fechaActual.getFullYear();
+
+    // también se puede hacer directamente
+    // let fechaPuente = new Date (anioActual,11,8);
+    let fechaPuente = new Date();
+
+    fechaPuente.setFullYear(anioActual);
+    fechaPuente.setMonth(11);
+    fechaPuente.setDate(8);
+
+    fechaActual.setHours(0, 0, 0, 0);
+    fechaPuente.setHours(0, 0, 0, 0);
+
+    let mensajePuente = "";
+
+    if (fechaActual > fechaPuente) {
+      mensajePuente = "El puente ya ha pasado";
+    } else {
+      //1000ms x60 seg x 60h x 24h
+      let msPorDia = 1000 * 60 * 60 * 24;
+
+      let diferenciaMsEntreDias = fechaPuente.getTime() - fechaActual.getTime();
+      //también se podría Math.ceil((fechaPuente-fechaActual)/msPorDia)
+      let diasRestantes = Math.ceil(diferenciaMsEntreDias / msPorDia);
+
+      mensajePuente =
+        "Quedan " +
+        diasRestantes +
+        " días hasta el día de fiesta " +
+        fechaPuente.toLocaleDateString();
+      //alert(msPorDia + " "+ diferenciaMsEntreDias+ " "+ diasRestantes)
+    }
+    alert(
+      "Bienvenido/a, " +
+        nombre +
+        ". Fecha actual: " +
+        fechaLocal +
+        "\n" +
+        mensajePuente,
+    );
+
+    //APARTADO MATH 2
+
+    let kmString = prompt("Introduce los km hasta tu trabajo: ");
+
+    while (
+      kmString === null ||
+      kmString.trim() == "" ||
+      isNaN(parseFloat(kmString.replace(",", ".")))
+    ) {
+      kmString = prompt("Introduce un número válido de km:");
+    }
+    let kmFloat = parseFloat(kmString.replace(",", "."));
+    let kmRedondeados = Math.round(kmFloat);
+
+    let temperatura = Math.random() * 20 - 5;
+    let temperaturaFormateada = temperatura.toFixed(1); //string con 1 decimal
+    let dieta = "Dieta estándar";
+
+    if (kmRedondeados > 50 || temperatura < 0) {
+      dieta = "Dieta de alta montaña";
+    }
+
+    //APARTADO 3 HTML DINÁMICO
+
+    function abrirVentana() {
+      let ventana = window.open("", "ventanaDetalles");
+      ventana.document.write(
+        "<p>Recuerda que el 6 y el 8 de diciembre son festivo</p>",
+      );
+    }
+
+    document.write("<div>");
+    document.write("<h2>" + nombre + "</h2>");
+    document.write("<p>Distancia al centro: " + kmRedondeados + " km</p>");
+    document.write(
+      "<p>Temperatura simulada: " + temperaturaFormateada + " °C</p>",
+    );
+    document.write("<p>Dieta asignada: <strong>" + dieta + "</strong></p>");
+    document.write(
+      "<button onclick='abrirVentana()'>Abrir ventana detalles</button>",
+    );
+    document.write("</div>");
+  </script>
+  <body></body>
+</html>

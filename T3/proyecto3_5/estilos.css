@@ -1,0 +1,314 @@
+/* =========================================
+   VARIABLES Y PALETA DE COLORES ROSITA
+   ========================================= */
+:root {
+    --rosa-fondo: #fdf6f8;
+    --rosa-suave: #fff0f5;
+    --rosa-borde: #f5c2d7;
+    --rosa-medio: #f770be;
+    --rosa-fuerte: #d62684;
+    --rosa-hover: #b81d6f;
+    --texto-principal: #4a2538;
+    --texto-secundario: #7d4e66;
+    --blanco: #ffffff;
+    --sombra-suave: 0 4px 12px rgba(214, 38, 132, 0.12);
+    --radio-borde: 10px;
+}
+
+/* =========================================
+   RESET Y ESTILOS BASE
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--rosa-fondo);
+    color: var(--texto-principal);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* =========================================
+   TIPOGRAFÍA Y ENLACES
+   ========================================= */
+h1, h2, h3, h4 {
+    color: var(--rosa-fuerte);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2rem;
+    border-bottom: 2px solid var(--rosa-borde);
+    padding-bottom: 8px;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--rosa-fuerte);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--rosa-medio);
+    text-decoration: underline;
+}
+
+/* =========================================
+   CONTENEDORES Y TARJETAS (CARDS)
+   ========================================= */
+.contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: var(--blanco);
+    padding: 25px 30px;
+    border-radius: var(--radio-borde);
+    border: 1px solid var(--rosa-borde);
+    box-shadow: var(--sombra-suave);
+}
+
+.tarjeta {
+    background-color: var(--rosa-suave);
+    border: 1px solid var(--rosa-borde);
+    border-left: 5px solid var(--rosa-fuerte);
+    border-radius: var(--radio-borde);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   FORMULARIOS E INPUTS
+   ========================================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin-bottom: 4px;
+    display: block;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--rosa-borde);
+    border-radius: 8px;
+    background-color: var(--blanco);
+    color: var(--texto-principal);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--rosa-medio);
+    box-shadow: 0 0 0 3px rgba(247, 112, 190, 0.25);
+}
+
+/* Checkbox y Radio */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--rosa-fuerte);
+    transform: scale(1.15);
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+button,
+input[type="submit"],
+input[type="button"],
+.btn {
+    display: inline-block;
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+    margin: 4px 2px;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover {
+    background-color: var(--rosa-hover);
+    text-decoration: none;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Variantes de botones */
+.btn-secundario {
+    background-color: var(--rosa-medio);
+    color: var(--blanco);
+}
+
+.btn-secundario:hover {
+    background-color: var(--rosa-fuerte);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--rosa-fuerte);
+    border: 2px solid var(--rosa-fuerte);
+}
+
+.btn-outline:hover {
+    background-color: var(--rosa-suave);
+}
+
+/* =========================================
+   LISTAS (UL / OL)
+   ========================================= */
+ul, ol {
+    margin: 12px 0 18px 22px;
+}
+
+li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+ul.lista-bonita {
+    list-style: none;
+    margin-left: 0;
+}
+
+ul.lista-bonita li {
+    background-color: var(--rosa-suave);
+    border: 1px solid var(--rosa-borde);
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* =========================================
+   TABLAS
+   ========================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: var(--blanco);
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--rosa-borde);
+}
+
+th {
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: var(--rosa-suave);
+}
+
+tr:hover {
+    background-color: #fce1ee;
+}
+
+/* =========================================
+   ALERTAS Y MENSAJES DE ESTADO
+   ========================================= */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.alerta-info {
+    background-color: var(--rosa-suave);
+    border-color: var(--rosa-medio);
+    color: var(--rosa-fuerte);
+}
+
+.alerta-exito {
+    background-color: #e8f8f0;
+    border-color: #82d9ad;
+    color: #1e6b43;
+}
+
+.alerta-error {
+    background-color: #ffe6eb;
+    border-color: #ff8fa3;
+    color: #a4133c;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN (NAV)
+   ========================================= */
+nav {
+    background-color: var(--rosa-fuerte);
+    padding: 12px 20px;
+    border-radius: var(--radio-borde);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: var(--blanco);
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: var(--rosa-medio);
+    color: var(--blanco);
+    text-decoration: none;
+}
