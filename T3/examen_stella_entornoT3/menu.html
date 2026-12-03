@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu</title>
+    <script src="navidad.js"></script>
+  </head>
+  <body onload="cargarDatosGuardados()">
+    <form id="formUsuario" name="formUsuario">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" />
+      <label for="destino">Destino elegido:</label>
+      <input type="text" id="destino" name="destino"/>
+      <label for="presupuesto">Presupuesto:</label>
+      <input type="number" id="presupuesto" name="presupuesto"/>
+      <button type="button" onclick="guardarInfo()">Guardar</button>
+      <br>
+      <label for="precioRegalos">Importe regalos:</label>
+      <input type="number" id="precioRegalos" name="precioRegalos"/>
+      <button type="button" onclick="gastosNavidad()">Calculadora de gastos navideños</button>
+      <button type="button" onclick="mostrarInfo()">Información del dispositivo</button>
+      <br><br>
+
+      <div id="controles-window">
+        <h3>Ventana navideña</h3>
+        <button type="button" onclick="abrirVentanaNavidad()">Abrir ventana navideña</button>
+        <button type="button" onclick="cerrarVentana()">Cerrar ventana</button>
+        <br>
+      </div>
+      <div id="controles-storage">
+        <h3>Almacenamiento y acciones</h3>
+        <button type="button" onclick="guardarStorage()">Guardar</button>
+        <button type="button" onclick="saludoBienvenida()">Bienvenido</button>
+        <button type="button" onclick="pedirDestino()">Introducir destino</button>
+        <button type="button" onclick="irAtras()">Atrás</button>
+        <button type="button" onclick="irAdelante()">Adelante</button>
+      </div>
+    </form>
+  </body>
+</html>
