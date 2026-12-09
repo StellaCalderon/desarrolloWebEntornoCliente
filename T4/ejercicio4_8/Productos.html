@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function Producto(nombre, calorias, caducidad) {
+        this.nombre = nombre;
+        this.calorias = calorias;
+        this.caducidad = caducidad;
+      }
+
+      let arrayProductos = new Array(
+        new Producto("Bollito", 100, "2026-11-02"),
+        new Producto("Solomillo", 130, "2026-01-15"),
+        new Producto("Pimiento", 43, "2026-07-13"),
+        new Producto("Zanahoria", 10, "2026-09-19"),
+      );
+
+      function cargarProductos() {
+        let textoHtml = "";
+        for (let i = 0; i < arrayProductos.length; i++) {
+          textoHtml =
+            textoHtml +
+            "<button type='button' onclick='elegirProducto(" +
+            i +
+            ")'>" +
+            arrayProductos[i].nombre +
+            " (" +
+            arrayProductos[i].calorias +
+            " kcal - Caducidad: " +
+            arrayProductos[i].caducidad +
+            ")" +
+            "</button><br><br>";
+        }
+        document.getElementById("botonesProductos").innerHTML = textoHtml;
+      }
+
+      function elegirProducto(posicion) {
+        let producto = arrayProductos[posicion];
+        parent.marcoListaCompra.agregarProducto(
+          producto.nombre,
+          producto.calorias,
+          producto.caducidad,
+        );
+        parent.marcoAcciones.registrarAccion(
+          "Producto añadido: " + producto.nombre,
+        );
+      }
+    </script>
+  </head>
+  <body onload="cargarProductos()">
+    <h3>Productos</h3>
+    <div id="botonesProductos"></div>
+  </body>
+</html>

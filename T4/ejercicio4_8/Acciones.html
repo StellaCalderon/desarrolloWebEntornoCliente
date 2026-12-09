@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acciones</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      let arrayAcciones = [];
+
+      function registrarAccion(descripcion) {
+        const nuevaAccion = {
+          fecha: new Date().toLocaleString(),
+          descripcion: descripcion,
+        };
+        arrayAcciones.push(nuevaAccion);
+        mostrarAcciones();
+      }
+
+      function mostrarAcciones() {
+        const listaAcciones = document.getElementById("listaAcciones");
+        let contenido = "";
+
+        for (let i = 0; i < arrayAcciones.length; i++) {
+          contenido =
+            contenido +
+            "<li>[" +
+            arrayAcciones[i].fecha +
+            "] " +
+            arrayAcciones[i].descripcion +
+            "</li>";
+        }
+
+        listaAcciones.innerHTML = contenido;
+      }
+    </script>
+  </head>
+  <body>
+    <h3>Acciones:</h3>
+    <ul id="listaAcciones"></ul>
+  </body>
+</html>

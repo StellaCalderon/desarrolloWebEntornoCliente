@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de la compra</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function Producto(nombre, calorias, caducidad) {
+        this.nombre = nombre;
+        this.calorias = calorias;
+        this.caducidad = caducidad;
+      }
+
+      var listaCompra = [];
+
+      function agregarProducto(nombre, calorias, caducidad) {
+        let nuevoProducto = new Producto(nombre, calorias, caducidad);
+        listaCompra.push(nuevoProducto);
+        mostrarListaCompra();
+      }
+
+      function mostrarListaCompra() {
+        let textoHtml = "";
+        for (let i = 0; i < listaCompra.length; i++) {
+          textoHtml =
+            textoHtml +
+            "<li onclick='verDetalle(" +
+            i +
+            ")'>" +
+            listaCompra[i].nombre +
+            "</li>";
+        }
+        document.getElementById("ulListaCompra").innerHTML = textoHtml;
+      }
+
+      function verDetalle(indice) {
+        let producto = listaCompra[indice];
+        let ventanaDetalle = window.open(
+          "",
+          "DetalleProducto",
+          "width=500,height=500",
+        );
+        ventanaDetalle.document.open();
+        ventanaDetalle.document.write("<h3>Detalle del producto</h3>");
+        ventanaDetalle.document.write("<p>Nombre: " + producto.nombre + "</p>");
+        ventanaDetalle.document.write(
+          "<p>Calorías: " + producto.calorias + " kcal</p>",
+        );
+        ventanaDetalle.document.write(
+          "<p>Caducidad: " + producto.caducidad + "</p>",
+        );
+        ventanaDetalle.document.write(
+          "<button onclick='window.close()'>Cerrar</button>",
+        );
+        ventanaDetalle.document.close();
+      }
+    </script>
+  </head>
+  <body>
+    <h3>Lista de la compra</h3>
+    <ul id="ulListaCompra"></ul>
+  </body>
+</html>

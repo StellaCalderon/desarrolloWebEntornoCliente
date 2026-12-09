@@ -312,3 +312,51 @@ nav a:hover {
     color: var(--blanco);
     text-decoration: none;
 }
+
+/* =========================================
+   AJUSTES PARA LOS 5 MARCOS (20% CADA UNO)
+   ========================================= */
+body {
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+h3 {
+    font-size: 1.05rem;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--rosa-borde);
+}
+
+button {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+ul {
+    list-style: none;
+    margin: 8px 0 12px 0;
+}
+
+li {
+    background-color: var(--rosa-suave);
+    border: 1px solid var(--rosa-borde);
+    border-left: 4px solid var(--rosa-medio);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+#listaCompra li {
+    font-weight: 600;
+}
+
+#listaCompra li:hover {
+    background-color: #fce1ee;
+    border-left-color: var(--rosa-fuerte);
+}
+
+#listaAcciones li {
+    font-size: 0.8rem;
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eliminar</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function borrarPrimero() {
+        let lista = parent.marcoListaCompra.listaCompra;
+        if (lista.length == 0) {
+          alert("No hay productos para borrar");
+        } else {
+          let borrado = lista.shift();
+          parent.marcoListaCompra.mostrarListaCompra();
+          parent.marcoAcciones.registrarAccion(
+            "Borrado primero: " + borrado.nombre,
+          );
+        }
+      }
+
+      function borrarUltimo() {
+        let lista = parent.marcoListaCompra.listaCompra;
+        if (lista.length == 0) {
+          alert("No hay productos para borrar");
+        } else {
+          let borrado = lista.pop();
+          parent.marcoListaCompra.mostrarListaCompra();
+          parent.marcoAcciones.registrarAccion(
+            "Borrado último: " + borrado.nombre,
+          );
+        }
+      }
+
+      function borrarIndice() {
+        let lista = parent.marcoListaCompra.listaCompra;
+        let posicion = document.getElementById("posicion").value;
+
+        if (posicion == "" || posicion < 0 || posicion >= lista.length) {
+          alert("Ese indice no existe");
+        } else {
+          let borrado = lista.splice(posicion, 1);
+          parent.marcoListaCompra.mostrarListaCompra();
+          parent.marcoAcciones.registrarAccion(
+            "Borrado índice " + posicion + ": " + borrado[0].nombre,
+          );
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h3>Eliminar</h3>
+    <button onclick="borrarPrimero()">Borrar el primero</button><br /><br />
+    <button onclick="borrarUltimo()">Borrar el último</button><br /><br />
+    <p>Indice: <input type="number" id="posicion" /></p>
+    <button onclick="borrarIndice()">Borrar índice</button>
+  </body>
+</html>

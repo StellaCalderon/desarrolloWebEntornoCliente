@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordenar</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function ordenarAscendente() {
+        let lista = parent.marcoListaCompra.listaCompra;
+        if (lista.length == 0) {
+          alert("No hay productos para ordenar");
+        } else {
+          lista.sort(function (a, b) {
+            return a.nombre.localeCompare(b.nombre);
+          });
+          parent.marcoListaCompra.mostrarListaCompra();
+          parent.marcoAcciones.registrarAccion(
+            "Lista ordenada de forma ascendente",
+          );
+        }
+      }
+
+      function ordenarDescendente() {
+        let lista = parent.marcoListaCompra.listaCompra;
+        if (lista.length == 0) {
+          alert("No hay productos para ordenar");
+        } else {
+          lista.sort(function (a, b) {
+            return b.nombre.localeCompare(a.nombre);
+          });
+          parent.marcoListaCompra.mostrarListaCompra();
+          parent.marcoAcciones.registrarAccion(
+            "Lista ordenada de forma descendente",
+          );
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h3>Ordenar</h3>
+    <button onclick="ordenarAscendente()">Ordenar ascendente</button
+    ><br /><br />
+    <button onclick="ordenarDescendente()">Ordenar descendente</button>
+  </body>
+</html>
